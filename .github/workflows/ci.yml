@@ -13,10 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with: { fetch-depth: 0 } # `npm run rules` compares migrations with main
       - uses: actions/setup-node@v7
         with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
       - run: npm run check
+      - name: Known vulnerabilities in what we ship
+        run: npm audit --omit=dev --audit-level=high
   database:
     runs-on: ubuntu-latest
     services:

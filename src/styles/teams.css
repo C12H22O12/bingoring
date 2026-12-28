@@ -1,5 +1,8 @@
 /* data-team="lotte" on an ancestor switches every --t-* role variable. */
 :root, [data-team="none"] {
+  --t-fill: var(--t-point);
+  --t-on-fill: var(--t-on-point);
+  --t-sub: var(--t-on-point);
   --t-point: var(--none-point);
   --t-point-ui: var(--none-point-ui);
   --t-point-text: var(--none-point-text);
@@ -20,6 +23,9 @@
 }
 
 [data-team="lotte"] {
+  --t-fill: var(--t-point);
+  --t-on-fill: var(--t-on-point);
+  --t-sub: var(--t-on-point);
   --t-point: var(--lotte-point);
   --t-point-ui: var(--lotte-point-ui);
   --t-point-text: var(--lotte-point-text);
@@ -40,6 +46,9 @@
 }
 
 [data-team="doosan"] {
+  --t-fill: var(--t-point);
+  --t-on-fill: var(--t-on-point);
+  --t-sub: var(--t-on-point);
   --t-point: var(--doosan-point);
   --t-point-ui: var(--doosan-point-ui);
   --t-point-text: var(--doosan-point-text);
@@ -60,6 +69,9 @@
 }
 
 [data-team="nc"] {
+  --t-fill: var(--t-point);
+  --t-on-fill: var(--t-on-point);
+  --t-sub: var(--t-on-point);
   --t-point: var(--nc-point);
   --t-point-ui: var(--nc-point-ui);
   --t-point-text: var(--nc-point-text);
@@ -80,6 +92,9 @@
 }
 
 [data-team="ssg"] {
+  --t-fill: var(--t-point);
+  --t-on-fill: var(--t-on-point);
+  --t-sub: var(--t-on-point);
   --t-point: var(--ssg-point);
   --t-point-ui: var(--ssg-point-ui);
   --t-point-text: var(--ssg-point-text);
@@ -100,6 +115,9 @@
 }
 
 [data-team="lg"] {
+  --t-fill: var(--t-point);
+  --t-on-fill: var(--t-on-point);
+  --t-sub: var(--t-on-point);
   --t-point: var(--lg-point);
   --t-point-ui: var(--lg-point-ui);
   --t-point-text: var(--lg-point-text);
@@ -120,6 +138,9 @@
 }
 
 [data-team="kia"] {
+  --t-fill: var(--t-point);
+  --t-on-fill: var(--t-on-point);
+  --t-sub: var(--t-on-point);
   --t-point: var(--kia-point);
   --t-point-ui: var(--kia-point-ui);
   --t-point-text: var(--kia-point-text);
@@ -140,6 +161,9 @@
 }
 
 [data-team="kt"] {
+  --t-fill: var(--t-point);
+  --t-on-fill: var(--t-on-point);
+  --t-sub: var(--t-on-point);
   --t-point: var(--kt-point);
   --t-point-ui: var(--kt-point-ui);
   --t-point-text: var(--kt-point-text);
@@ -160,6 +184,9 @@
 }
 
 [data-team="samsung"] {
+  --t-fill: var(--t-point);
+  --t-on-fill: var(--t-on-point);
+  --t-sub: var(--t-on-point);
   --t-point: var(--samsung-point);
   --t-point-ui: var(--samsung-point-ui);
   --t-point-text: var(--samsung-point-text);
@@ -180,6 +207,9 @@
 }
 
 [data-team="kiwoom"] {
+  --t-fill: var(--t-point);
+  --t-on-fill: var(--t-on-point);
+  --t-sub: var(--t-on-point);
   --t-point: var(--kiwoom-point);
   --t-point-ui: var(--kiwoom-point-ui);
   --t-point-text: var(--kiwoom-point-text);
@@ -200,6 +230,9 @@
 }
 
 [data-team="hanwha"] {
+  --t-fill: var(--t-point);
+  --t-on-fill: var(--t-on-point);
+  --t-sub: var(--t-on-point);
   --t-point: var(--hanwha-point);
   --t-point-ui: var(--hanwha-point-ui);
   --t-point-text: var(--hanwha-point-text);
@@ -217,4 +250,103 @@
   --t-grid: var(--hanwha-grid);
   --t-stamp: var(--hanwha-stamp);
   --t-stamp-ring: var(--hanwha-stamp-ring);
+}
+
+/* No team picked: a white baseball. Ink on white, stitch red only for small accents. */
+[data-team='none'] {
+  --t-point: #ffffff;
+  --t-on-point: #2b2a27;
+  --t-point-ui: #d2312b;
+  --t-point-text: #d2312b;
+  --t-result-bg: #d2312b;
+  --t-grid: #d2312b;
+  --t-stamp: #d2312b;
+  --t-stamp-ring: #d2312b;
+  /* white cannot mark a checked cell */
+  --t-fill: #2b2a27;
+  --t-on-fill: #ffffff;
+}
+
+/* Onboarding sample card: ink only */
+[data-team='ink'] {
+  --t-result-bg: var(--ink);
+  --t-grid: var(--ink);
+}
+
+/* Lotte: navy header and card, red for actions and checked cells, so it differs from Doosan. */
+[data-team='lotte'] {
+  --t-fill: var(--lotte-stamp);
+}
+
+/* Accent on the team-coloured header (progress, big numbers). At least 3:1 on the header. */
+[data-team='ssg'] { --t-sub: #ffb800; }
+[data-team='kt'] { --t-sub: #e4002b; }
+[data-team='kia'] { --t-sub: #151515; }
+[data-team='lg'] { --t-sub: #ff2d55; }
+[data-team='hanwha'] { --t-sub: #1a1a1a; }
+[data-team='doosan'] { --t-sub: #f0484f; }
+[data-team='lotte'] { --t-sub: #e0263c; }
+[data-team='nc'] { --t-sub: #e3c9a2; }
+[data-team='kiwoom'] { --t-sub: #e879b9; }
+
+/* The team-coloured area at the top of a screen. Stack several; they read as one.
+   band-open: the next part is not a sibling, so leave out the closing edge. */
+.band {
+  background-color: var(--t-point);
+  color: var(--t-on-point);
+}
+[data-team='none'] .band:not(:has(+ .band)):not(.band-open) {
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+[data-team='lg'] .band {
+  --t-on-point: #ffffff;
+  background-color: #151515;
+}
+[data-team='lg'] .band:not(:has(+ .band)):not(.band-open) {
+  box-shadow: inset 0 -4px 0 var(--lg-point), inset 0 -7px 0 #ffffff;
+}
+[data-team='lotte'] .band {
+  background-image: linear-gradient(135deg, transparent 0 278px, rgb(255 255 255 / 0.12) 278px 300px, transparent 300px 314px, rgb(255 255 255 / 0.12) 314px 336px, transparent 336px);
+  background-attachment: fixed;
+}
+
+.num {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stitches that join three checked cells ------------------------------------- */
+.seam {
+  --u: calc((100% + 8px) / 3);
+  position: absolute;
+  left: calc(var(--cx) * var(--u) - 4px);
+  top: calc(var(--cy) * var(--u) - 4px);
+  width: 48px;
+  height: 16px;
+  translate: -50% -50%;
+  rotate: var(--turn);
+  pointer-events: none;
+  color: var(--t-point-ui);
+  animation: fade-in var(--duration-fast) var(--ease-out) both;
+}
+.stamp-press {
+  animation: stamp-press var(--duration-stamp) var(--ease-out) both;
+}
+.sheet-in {
+  animation: sheet-in 220ms var(--ease-out) both;
+}
+.fade-in {
+  animation: fade-in 160ms var(--ease-out) both;
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+@keyframes sheet-in {
+  from { transform: translateY(32px); opacity: 0; }
+}
+@keyframes stamp-press {
+  from { opacity: 0; transform: rotate(-8deg) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seam, .stamp-press, .sheet-in, .fade-in { animation: none; }
 }

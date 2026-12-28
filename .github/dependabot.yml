@@ -1,0 +1,13 @@
+# Minor and patch updates arrive as one PR a week. Major versions are an issue someone opens.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday, timezone: Asia/Seoul }
+    groups: { npm-minor-patch: { update-types: [minor, patch] } }
+    ignore: [{ dependency-name: '*', update-types: ['version-update:semver-major'] }]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday, timezone: Asia/Seoul }
+    groups: { actions-minor-patch: { update-types: [minor, patch] } }
+    ignore: [{ dependency-name: '*', update-types: ['version-update:semver-major'] }]

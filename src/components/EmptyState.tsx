@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 
-export function EmptyState({ children, action }: { children: ReactNode; action?: ReactNode }) {
+export function EmptyState({ title, body, action }: { title: string; body?: string; action?: ReactNode }) {
   return (
-    <div className="grid flex-1 place-content-center justify-items-center gap-6 px-5 py-12 text-center">
-      <p className="text-ink-muted">{children}</p>
+    <div className="grid justify-items-start gap-4 px-5 py-10">
+      <div className="grid gap-2">
+        <p className="text-title font-bold">{title}</p>
+        {body && <p className="text-ink-muted">{body}</p>}
+      </div>
       {action}
     </div>
   );
 }
-
-export const primaryButton =
-  'inline-flex min-h-14 items-center justify-center rounded-12 bg-btn px-6 font-bold text-btn-fg active:scale-[0.96] transition-transform duration-150 motion-reduce:transition-none';

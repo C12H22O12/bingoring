@@ -1,0 +1,14 @@
+[
+  { "when": "before", "title": "구장 앞 식사" },
+  { "when": "before", "title": "카페 들르기" },
+  { "when": "before", "title": "지역 특산물 사기" },
+  { "when": "before", "title": "짐 보관" },
+  { "when": "inside", "title": "원정 응원석" },
+  { "when": "inside", "title": "구장 먹거리" },
+  { "when": "inside", "title": "MD샵 들르기" },
+  { "when": "inside", "title": "포토카드 뽑기" },
+  { "when": "inside", "title": "응원 사진" },
+  { "when": "after", "title": "경기 후 식사" },
+  { "when": "after", "title": "경기 후 산책" },
+  { "when": "after", "title": "야식" }
+]
