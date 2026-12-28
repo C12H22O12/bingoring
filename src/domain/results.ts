@@ -29,13 +29,14 @@ export function resolveOutcome(game: Game, myTeam: TeamId, manual: ManualScore |
 
 export type WinRate = { wins: number; losses: number; draws: number; decided: number; rate: number | null };
 
-/** wins / (wins + losses). Draws, cancelled and pending games are left out, never guessed. */
+/** wins / (wins + losses + draws). Cancelled and pending games are left out, never guessed. */
 export function winRate(outcomes: readonly Outcome[]): WinRate {
   const count = (outcome: Outcome) => outcomes.filter((o) => o === outcome).length;
   const wins = count('win');
   const losses = count('loss');
-  const decided = wins + losses;
-  return { wins, losses, draws: count('draw'), decided, rate: decided === 0 ? null : wins / decided };
+  const draws = count('draw');
+  const decided = wins + losses + draws;
+  return { wins, losses, draws, decided, rate: decided === 0 ? null : wins / decided };
 }
 
 /** Baseball notation: .667, 1.000 */

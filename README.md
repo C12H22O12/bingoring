@@ -31,6 +31,6 @@ npm run test:db    # migrations and access rules; needs a local Postgres (PGHOST
 
 Cloudflare Workers static assets (`wrangler.jsonc`). Connect this repository in the Cloudflare dashboard with build command `npm run build` and deploy command `npx wrangler deploy`.
 
-## Decisions still open
+## Decision still open
 
 - **Game data source.** `games` works with any provider. Permission from KBO is unanswered; API-Sports is untested.

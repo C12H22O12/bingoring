@@ -24,13 +24,13 @@ describe('resolveOutcome', () => {
 });
 
 describe('winRate', () => {
-  it('leaves draws, cancelled and pending games out', () => {
+  it('counts draws as decided and leaves cancelled and pending games out', () => {
     const result = winRate(['win', 'win', 'loss', 'draw', 'cancelled', 'pending']);
-    expect(result).toEqual({ wins: 2, losses: 1, draws: 1, decided: 3, rate: 2 / 3 });
-    expect(formatRate(result.rate)).toBe('.667');
+    expect(result).toEqual({ wins: 2, losses: 1, draws: 1, decided: 4, rate: 0.5 });
+    expect(formatRate(result.rate)).toBe('.500');
   });
   it('shows a dash instead of zero when nothing is decided', () => {
-    expect(formatRate(winRate(['draw', 'cancelled']).rate)).toBe('—');
+    expect(formatRate(winRate(['pending', 'cancelled']).rate)).toBe('—');
     expect(formatRate(1)).toBe('1.000');
     expect(formatRate(0)).toBe('.000');
   });
