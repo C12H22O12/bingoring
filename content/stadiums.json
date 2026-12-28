@@ -1,7 +1,7 @@
 {
   "season": 2027,
   "stadiums": [
-    { "id": "jamsil", "name": "잠실 올림픽주경기장", "shortName": "잠실", "city": "서울", "homeTeams": ["lg", "doosan"] },
+    { "id": "jamsil", "name": "잠실야구장", "shortName": "잠실", "city": "서울", "homeTeams": ["lg", "doosan"] },
     { "id": "gocheok", "name": "고척스카이돔", "shortName": "고척", "city": "서울", "homeTeams": ["kiwoom"] },
     { "id": "munhak", "name": "랜더스필드", "shortName": "문학", "city": "인천", "homeTeams": ["ssg"] },
     { "id": "suwon", "name": "위즈파크", "shortName": "수원", "city": "수원", "homeTeams": ["kt"] },

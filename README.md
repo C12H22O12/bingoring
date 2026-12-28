@@ -34,5 +34,3 @@ Cloudflare Workers static assets (`wrangler.jsonc`). Connect this repository in 
 ## Decisions still open
 
 - **Game data source.** `games` works with any provider. Permission from KBO is unanswered; API-Sports is untested.
-- **Name of the 2027 Jamsil ballpark.** `content/stadiums.json` uses the venue name until the official one is confirmed.
-- **Draws in the win rate.** Left out: wins / (wins + losses), as in the 2026-10 screen spec. Spec Patch v2.2 divides by all decided games.
