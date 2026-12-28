@@ -1,0 +1,85 @@
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+@import '@fontsource/barlow-condensed/latin-400.css';
+@import '@fontsource/barlow-condensed/latin-500.css';
+@import '@fontsource/barlow-condensed/latin-700.css';
+@import 'tailwindcss';
+@import './tokens.css';
+@import './teams.css';
+
+/* Tailwind only knows our tokens. Default palettes are removed on purpose:
+   `bg-red-500` or `rounded-xl` must not exist. */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-on-ink: var(--on-ink);
+  --color-panel: var(--panel);
+  --color-fill-subtle: var(--fill-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+  --color-scrim: var(--scrim);
+  --color-point: var(--t-point);
+  --color-point-ui: var(--t-point-ui);
+  --color-point-text: var(--t-point-text);
+  --color-on-point: var(--t-on-point);
+  --color-btn: var(--t-btn-bg);
+  --color-btn-fg: var(--t-btn-fg);
+  --color-grid: var(--t-grid);
+  --color-stamp: var(--t-stamp);
+
+  --font-*: initial;
+  --font-body: var(--font-body);
+  --font-numeric: var(--font-numeric);
+
+  /* rem, so the browser's text size setting works. px in tokens = value at 16px. */
+  --text-*: initial;
+  --text-caption: 0.9375rem;
+  --text-caption--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.55;
+  --text-section: 1.125rem;
+  --text-section--line-height: 1.4;
+  --text-title: 1.3125rem;
+  --text-title--line-height: 1.3;
+  --text-title-lg: 1.625rem;
+  --text-title-lg--line-height: 1.25;
+  --text-score: 3.5rem;
+  --text-score--line-height: 1;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  --radius-*: initial;
+  --radius-4: var(--radius-4);
+  --radius-8: var(--radius-8);
+  --radius-12: var(--radius-12);
+  --radius-16: var(--radius-16);
+  --radius-full: var(--radius-full);
+
+  --shadow-*: initial;
+  --shadow-float: var(--shadow-float);
+  --shadow-sheet: var(--shadow-sheet);
+}
+
+@layer base {
+  body {
+    background: var(--fill-subtle);
+    color: var(--ink);
+    font-family: var(--font-body);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
