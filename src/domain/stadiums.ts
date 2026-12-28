@@ -9,6 +9,7 @@ const stadiumSchema = z.strictObject({
   name: z.string().min(1),
   shortName: z.string().min(1),
   city: z.string().min(1),
+  mapQuery: z.string().min(1), // what to search in a map app
   homeTeams: z.array(z.enum(TEAM_IDS)).min(1),
 });
 export type Stadium = z.infer<typeof stadiumSchema>;
@@ -26,3 +27,8 @@ export const stadiumFileSchema = z
       ctx.addIssue({ code: 'custom', message: 'Each of the 10 teams must have exactly one home stadium' });
     }
   });
+
+export const CITY_LATIN: Record<StadiumId, string> = {
+  jamsil: 'SEOUL', gocheok: 'SEOUL', munhak: 'INCHEON', suwon: 'SUWON', daejeon: 'DAEJEON',
+  daegu: 'DAEGU', gwangju: 'GWANGJU', changwon: 'CHANGWON', sajik: 'BUSAN',
+};

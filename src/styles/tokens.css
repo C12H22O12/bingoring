@@ -38,10 +38,10 @@
   --none-stamp: #2b2a27;
   --none-stamp-ring: var(--none-stamp);
   --lotte-point: #14234f;
-  --lotte-point-ui: var(--lotte-point);
-  --lotte-point-text: var(--lotte-point);
+  --lotte-point-ui: #d0102e;
+  --lotte-point-text: #d0102e;
   --lotte-on-point: #ffffff;
-  --lotte-btn-bg: #14234f;
+  --lotte-btn-bg: #d0102e;
   --lotte-btn-fg: #ffffff;
   --lotte-btn-border: var(--lotte-btn-bg);
   --lotte-card-bg: #14234f;
@@ -55,8 +55,8 @@
   --lotte-stamp: #d0102e;
   --lotte-stamp-ring: var(--lotte-stamp);
   --doosan-point: #14174a;
-  --doosan-point-ui: var(--doosan-point);
-  --doosan-point-text: var(--doosan-point);
+  --doosan-point-ui: #c8102e;
+  --doosan-point-text: #c8102e;
   --doosan-on-point: #ffffff;
   --doosan-btn-bg: #14174a;
   --doosan-btn-fg: #ffffff;
@@ -71,10 +71,10 @@
   --doosan-grid: #14174a;
   --doosan-stamp: #c8102e;
   --doosan-stamp-ring: var(--doosan-stamp);
-  --nc-point: #3ec1d3;
+  --nc-point: #1b3566;
   --nc-point-ui: #1b3566;
   --nc-point-text: #1b3566;
-  --nc-on-point: #0f2340;
+  --nc-on-point: #ffffff;
   --nc-btn-bg: #3ec1d3;
   --nc-btn-fg: #0f2340;
   --nc-btn-border: var(--nc-btn-bg);
@@ -109,7 +109,7 @@
   --lg-point-ui: var(--lg-point);
   --lg-point-text: var(--lg-point);
   --lg-on-point: #ffffff;
-  --lg-btn-bg: #151515;
+  --lg-btn-bg: #c40037;
   --lg-btn-fg: #ffffff;
   --lg-btn-border: var(--lg-btn-bg);
   --lg-card-bg: #ffffff;
@@ -139,8 +139,8 @@
   --kia-grid: #e4002b;
   --kia-stamp: #151515;
   --kia-stamp-ring: var(--kia-stamp);
-  --kt-point: #e4002b;
-  --kt-point-ui: var(--kt-point);
+  --kt-point: #151515;
+  --kt-point-ui: #e4002b;
   --kt-point-text: #151515;
   --kt-on-point: #ffffff;
   --kt-btn-bg: #151515;
@@ -151,7 +151,7 @@
   --kt-card-fg-small: var(--kt-card-fg);
   --kt-my-score: #f0284a;
   --kt-opp-score: #696969;
-  --kt-result-bg: #f0284a;
+  --kt-result-bg: #e4002b;
   --kt-result-fg: #ffffff;
   --kt-grid: #e4002b;
   --kt-stamp: #151515;

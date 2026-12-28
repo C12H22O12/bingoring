@@ -15,3 +15,7 @@ export const TEAM_NAMES: Record<TeamId, string> = {
 };
 
 export const isTeamId = (value: unknown): value is TeamId => (TEAM_IDS as readonly unknown[]).includes(value);
+
+export const TEAM_SHORT: Record<TeamId, string> = {
+  lg: 'LG', kt: 'KT', ssg: 'SSG', nc: 'NC', doosan: '두산', kia: 'KIA', lotte: '롯데', samsung: '삼성', hanwha: '한화', kiwoom: '키움',
+};

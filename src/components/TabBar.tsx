@@ -22,7 +22,7 @@ export function TabBar() {
           className="group flex min-h-13 flex-col items-center gap-0.5 pt-2 text-caption leading-tight font-medium text-ink-muted aria-[current=page]:font-bold aria-[current=page]:text-ink"
         >
           <span className="mb-0.5 h-[3px] w-5 rounded-full group-aria-[current=page]:bg-point-ui" />
-          <Icon name={icon} className="group-aria-[current=page]:stroke-2 group-aria-[current=page]:text-point-ui" />
+          <Icon name={icon} className="size-6.5 group-aria-[current=page]:stroke-2 group-aria-[current=page]:text-point-ui" />
           {t(label)}
         </NavLink>
       ))}

@@ -1,0 +1,7 @@
+[
+  { "id": "daegu-goods-1", "stadiumId": "daegu", "category": "goods", "zone": "포토카드", "title": "선수 카드존", "description": "야구기념관 입구예요", "source": { "label": "직접 확인" }, "checkedAt": "2026-06" },
+  { "id": "daegu-goods-2", "stadiumId": "daegu", "category": "goods", "zone": "포토카드", "title": "포토카드 기계", "description": "3루 블루존 뒤 2~3층이에요 · 2026 시즌 4,000~5,000원", "source": { "label": "직접 확인" }, "checkedAt": "2026-06" },
+  { "id": "daegu-goods-3", "stadiumId": "daegu", "category": "goods", "zone": "포토존", "title": "야구기념관 옆 포토존", "description": "5번 출구 쪽이에요", "source": { "label": "직접 확인" }, "checkedAt": "2026-06" },
+  { "id": "daegu-goods-4", "stadiumId": "daegu", "category": "goods", "zone": "포토존", "title": "알파시티역 길 포토존", "description": "알파시티역에서 구장으로 걷는 길에 있어요", "source": { "label": "직접 확인" }, "checkedAt": "2026-06" },
+  { "id": "daegu-seats-1", "stadiumId": "daegu", "category": "seats", "zone": "동선", "title": "외야와 내야 사이", "description": "구장 안에서 모든 구역이 이어져 있어요", "source": { "label": "직접 확인" }, "checkedAt": "2026-06" }
+]
