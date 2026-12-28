@@ -5,14 +5,14 @@ hj decides and merges. Claude plans, builds, checks and reports. This file is th
 ## One piece of work
 
 1. **Issue.** One issue is one pull request. "Done when" is written before the work starts.
-2. **Plan.** Claude lists the files to change, the tests, and anything unclear. For `risk:high`, it waits for hj's yes. For the rest it carries on.
+2. **Plan.** Claude lists the files to change, the tests, and anything unclear. It then waits for hj's yes, every time and whatever the risk. No file changes before that. If the plan has to change later, it asks again.
 3. **Build.** Rules in `src/domain` and `supabase` get a failing test first.
 4. **Check.** `npm run check`, then `/screens` if a screen changed, then the `change-review` agent.
 5. **Evidence.** Go through "Done when" one line at a time. Tick what was confirmed and leave one comment with how each line was confirmed. What can only be seen after the push (CI) is ticked after the push.
 6. **Pull request** to `main`, always. Never onto another branch: a merge there does not reach `main`.
 7. **hj merges.** Claude then checks that `main` really holds the change and closes the issue with what is still open.
 
-Small fixes hj asks for directly can skip the issue. The PR says so.
+Small fixes hj asks for directly can skip the issue, and the PR says so. They still get a plan and a yes; one or two lines are enough.
 
 ## Stop and ask
 

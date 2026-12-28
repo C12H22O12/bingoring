@@ -4,6 +4,7 @@ What hj decided, newest first. The date is the day it was written here. Add a li
 
 | Date | Decision | Why, or where it shows |
 |---|---|---|
+| 2026-12-29 | Every plan waits for hj's yes, whatever the risk | `docs/workflow.md` |
 | 2026-12-28 | The repository stays public and uses SHA-256 | Some tools may not support SHA-256 yet |
 | 2026-12-28 | Draws count in the win rate: wins / (wins + losses + draws) | `src/domain/results.ts` |
 | 2026-12-28 | The Seoul stadium is called 잠실야구장 | `content/stadiums.json` |
