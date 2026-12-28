@@ -29,6 +29,9 @@
   --color-on-point: var(--t-on-point);
   --color-btn: var(--t-btn-bg);
   --color-btn-fg: var(--t-btn-fg);
+  --color-fill: var(--t-fill);
+  --color-on-fill: var(--t-on-fill);
+  --color-sub: var(--t-sub);
   --color-grid: var(--t-grid);
   --color-stamp: var(--t-stamp);
 
@@ -46,8 +49,12 @@
   --text-section--line-height: 1.4;
   --text-title: 1.3125rem;
   --text-title--line-height: 1.3;
+  --text-num: 1.125rem;
+  --text-num--line-height: 1.2;
   --text-title-lg: 1.625rem;
   --text-title-lg--line-height: 1.25;
+  --text-stat: 2.125rem;
+  --text-stat--line-height: 1;
   --text-score: 3.5rem;
   --text-score--line-height: 1;
 

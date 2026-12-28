@@ -18,14 +18,20 @@ npm run test:db    # migrations and access rules; needs a local Postgres (PGHOST
 | Path | What it holds |
 |---|---|
 | `src/app` | Router, shell, content loading |
-| `src/features` | One folder per area: home, stadium, plan, record, settings |
+| `src/features` | One folder per area: onboarding, home, stadium, plan, record, share, settings |
 | `src/components` | Shared UI |
-| `src/domain` | Rules without UI: results, win rate, bingo lines, stadium schema |
-| `src/platform` | Device features that differ between web and app |
+| `src/domain` | Rules without UI: plans, results, win rate, bingo lines, content schemas |
+| `src/platform` | Device features that differ between web and app: storage, photos, sharing, offline |
 | `src/styles` | `tokens.css` (values), `teams.css` (team roles), `index.css` (Tailwind mapping) |
 | `src/locales` | User-facing copy |
-| `content` | Stadium data. Checked by a test |
+| `content` | Stadiums, facts, missions and the schedule. Checked by a test |
 | `supabase` | Database migrations and access tests |
+
+## How it works today
+
+Everything is stored on the device (IndexedDB): plans, checks, photos and scores. There is no login or server yet; the tables in `supabase/` are for that stage. A plan becomes a record the day after the game, or when the user closes it on the day.
+
+`content/games.json` is empty until KBO announces the 2027 schedule. Until then people pick a date and type the match in.
 
 ## Deploy
 

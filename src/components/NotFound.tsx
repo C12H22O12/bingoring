@@ -1,7 +1,11 @@
 import { Link } from 'react-router';
 import { t } from '../locales';
-import { EmptyState, primaryButton } from './EmptyState';
+import { primaryButton } from './buttons';
+import { EmptyState } from './EmptyState';
+import { Screen } from './Screen';
 
 export const NotFound = () => (
-  <EmptyState action={<Link to="/" className={primaryButton}>{t('notFound.action')}</Link>}>{t('notFound.title')}</EmptyState>
+  <Screen title={t('notFound.title')} className="pt-[env(safe-area-inset-top)]">
+    <EmptyState title={t('notFound.title')} action={<Link to="/" className={primaryButton}>{t('notFound.action')}</Link>} />
+  </Screen>
 );
