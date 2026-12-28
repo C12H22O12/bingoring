@@ -9,7 +9,7 @@ Needs Node 24 (`.nvmrc`).
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run check      # types, lint, tests, build (same as CI)
+npm run check      # types, lint, project rules, tests, build (same as CI)
 npm run test:db    # migrations and access rules; needs a local Postgres (PGHOST, PGUSER, ...)
 ```
 
@@ -26,6 +26,8 @@ npm run test:db    # migrations and access rules; needs a local Postgres (PGHOST
 | `src/locales` | User-facing copy |
 | `content` | Stadiums, facts, missions and the schedule. Checked by a test |
 | `supabase` | Database migrations and access tests |
+| `docs` | How we work, decisions, phone checklist |
+| `scripts/rules.ts` | Project rules checked by `npm run rules` |
 
 ## How it works today
 

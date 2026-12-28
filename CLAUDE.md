@@ -1,8 +1,11 @@
 # Working in this repository
 
 - Code, commits and PRs in English. User-facing copy in Korean, 해요체, only in `src/locales/ko.json`.
+- How work runs, from issue to report, and when to stop and ask: `docs/workflow.md`. Read it before starting a task.
 - Before pushing: `npm run check`. If `supabase/` changed: `npm run test:db`.
-- Branch from `main` as `feat/...` or `fix/...`; one PR per topic. Never push to `main`.
+- Branch from `main` as `type/issue-verb-object`; one PR per topic, always to `main`. Never push to `main`. hj merges.
+- Say what was not checked. Only a real phone can confirm the items in `docs/device-checklist.md`.
+- When hj decides something, add it to `docs/decisions.md`.
 
 ## Design
 - Use token utilities (`bg-point`, `text-ink-muted`, `rounded-12`). No raw colours, no Tailwind default palette. Change values in `src/styles/tokens.css` only.
