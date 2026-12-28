@@ -1,0 +1,14 @@
+{
+  "season": 2027,
+  "stadiums": [
+    { "id": "jamsil", "name": "잠실야구장", "shortName": "잠실", "city": "서울", "homeTeams": ["lg", "doosan"] },
+    { "id": "gocheok", "name": "고척스카이돔", "shortName": "고척", "city": "서울", "homeTeams": ["kiwoom"] },
+    { "id": "munhak", "name": "랜더스필드", "shortName": "문학", "city": "인천", "homeTeams": ["ssg"] },
+    { "id": "suwon", "name": "위즈파크", "shortName": "수원", "city": "수원", "homeTeams": ["kt"] },
+    { "id": "daejeon", "name": "한화생명볼파크", "shortName": "대전", "city": "대전", "homeTeams": ["hanwha"] },
+    { "id": "daegu", "name": "라이온즈파크", "shortName": "대구", "city": "대구", "homeTeams": ["samsung"] },
+    { "id": "gwangju", "name": "챔피언스필드", "shortName": "광주", "city": "광주", "homeTeams": ["kia"] },
+    { "id": "changwon", "name": "창원NC파크", "shortName": "창원", "city": "창원", "homeTeams": ["nc"] },
+    { "id": "sajik", "name": "사직야구장", "shortName": "사직", "city": "부산", "homeTeams": ["lotte"] }
+  ]
+}

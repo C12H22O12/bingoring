@@ -1,0 +1,220 @@
+/* data-team="lotte" on an ancestor switches every --t-* role variable. */
+:root, [data-team="none"] {
+  --t-point: var(--none-point);
+  --t-point-ui: var(--none-point-ui);
+  --t-point-text: var(--none-point-text);
+  --t-on-point: var(--none-on-point);
+  --t-btn-bg: var(--none-btn-bg);
+  --t-btn-fg: var(--none-btn-fg);
+  --t-btn-border: var(--none-btn-border);
+  --t-card-bg: var(--none-card-bg);
+  --t-card-fg: var(--none-card-fg);
+  --t-card-fg-small: var(--none-card-fg-small);
+  --t-my-score: var(--none-my-score);
+  --t-opp-score: var(--none-opp-score);
+  --t-result-bg: var(--none-result-bg);
+  --t-result-fg: var(--none-result-fg);
+  --t-grid: var(--none-grid);
+  --t-stamp: var(--none-stamp);
+  --t-stamp-ring: var(--none-stamp-ring);
+}
+
+[data-team="lotte"] {
+  --t-point: var(--lotte-point);
+  --t-point-ui: var(--lotte-point-ui);
+  --t-point-text: var(--lotte-point-text);
+  --t-on-point: var(--lotte-on-point);
+  --t-btn-bg: var(--lotte-btn-bg);
+  --t-btn-fg: var(--lotte-btn-fg);
+  --t-btn-border: var(--lotte-btn-border);
+  --t-card-bg: var(--lotte-card-bg);
+  --t-card-fg: var(--lotte-card-fg);
+  --t-card-fg-small: var(--lotte-card-fg-small);
+  --t-my-score: var(--lotte-my-score);
+  --t-opp-score: var(--lotte-opp-score);
+  --t-result-bg: var(--lotte-result-bg);
+  --t-result-fg: var(--lotte-result-fg);
+  --t-grid: var(--lotte-grid);
+  --t-stamp: var(--lotte-stamp);
+  --t-stamp-ring: var(--lotte-stamp-ring);
+}
+
+[data-team="doosan"] {
+  --t-point: var(--doosan-point);
+  --t-point-ui: var(--doosan-point-ui);
+  --t-point-text: var(--doosan-point-text);
+  --t-on-point: var(--doosan-on-point);
+  --t-btn-bg: var(--doosan-btn-bg);
+  --t-btn-fg: var(--doosan-btn-fg);
+  --t-btn-border: var(--doosan-btn-border);
+  --t-card-bg: var(--doosan-card-bg);
+  --t-card-fg: var(--doosan-card-fg);
+  --t-card-fg-small: var(--doosan-card-fg-small);
+  --t-my-score: var(--doosan-my-score);
+  --t-opp-score: var(--doosan-opp-score);
+  --t-result-bg: var(--doosan-result-bg);
+  --t-result-fg: var(--doosan-result-fg);
+  --t-grid: var(--doosan-grid);
+  --t-stamp: var(--doosan-stamp);
+  --t-stamp-ring: var(--doosan-stamp-ring);
+}
+
+[data-team="nc"] {
+  --t-point: var(--nc-point);
+  --t-point-ui: var(--nc-point-ui);
+  --t-point-text: var(--nc-point-text);
+  --t-on-point: var(--nc-on-point);
+  --t-btn-bg: var(--nc-btn-bg);
+  --t-btn-fg: var(--nc-btn-fg);
+  --t-btn-border: var(--nc-btn-border);
+  --t-card-bg: var(--nc-card-bg);
+  --t-card-fg: var(--nc-card-fg);
+  --t-card-fg-small: var(--nc-card-fg-small);
+  --t-my-score: var(--nc-my-score);
+  --t-opp-score: var(--nc-opp-score);
+  --t-result-bg: var(--nc-result-bg);
+  --t-result-fg: var(--nc-result-fg);
+  --t-grid: var(--nc-grid);
+  --t-stamp: var(--nc-stamp);
+  --t-stamp-ring: var(--nc-stamp-ring);
+}
+
+[data-team="ssg"] {
+  --t-point: var(--ssg-point);
+  --t-point-ui: var(--ssg-point-ui);
+  --t-point-text: var(--ssg-point-text);
+  --t-on-point: var(--ssg-on-point);
+  --t-btn-bg: var(--ssg-btn-bg);
+  --t-btn-fg: var(--ssg-btn-fg);
+  --t-btn-border: var(--ssg-btn-border);
+  --t-card-bg: var(--ssg-card-bg);
+  --t-card-fg: var(--ssg-card-fg);
+  --t-card-fg-small: var(--ssg-card-fg-small);
+  --t-my-score: var(--ssg-my-score);
+  --t-opp-score: var(--ssg-opp-score);
+  --t-result-bg: var(--ssg-result-bg);
+  --t-result-fg: var(--ssg-result-fg);
+  --t-grid: var(--ssg-grid);
+  --t-stamp: var(--ssg-stamp);
+  --t-stamp-ring: var(--ssg-stamp-ring);
+}
+
+[data-team="lg"] {
+  --t-point: var(--lg-point);
+  --t-point-ui: var(--lg-point-ui);
+  --t-point-text: var(--lg-point-text);
+  --t-on-point: var(--lg-on-point);
+  --t-btn-bg: var(--lg-btn-bg);
+  --t-btn-fg: var(--lg-btn-fg);
+  --t-btn-border: var(--lg-btn-border);
+  --t-card-bg: var(--lg-card-bg);
+  --t-card-fg: var(--lg-card-fg);
+  --t-card-fg-small: var(--lg-card-fg-small);
+  --t-my-score: var(--lg-my-score);
+  --t-opp-score: var(--lg-opp-score);
+  --t-result-bg: var(--lg-result-bg);
+  --t-result-fg: var(--lg-result-fg);
+  --t-grid: var(--lg-grid);
+  --t-stamp: var(--lg-stamp);
+  --t-stamp-ring: var(--lg-stamp-ring);
+}
+
+[data-team="kia"] {
+  --t-point: var(--kia-point);
+  --t-point-ui: var(--kia-point-ui);
+  --t-point-text: var(--kia-point-text);
+  --t-on-point: var(--kia-on-point);
+  --t-btn-bg: var(--kia-btn-bg);
+  --t-btn-fg: var(--kia-btn-fg);
+  --t-btn-border: var(--kia-btn-border);
+  --t-card-bg: var(--kia-card-bg);
+  --t-card-fg: var(--kia-card-fg);
+  --t-card-fg-small: var(--kia-card-fg-small);
+  --t-my-score: var(--kia-my-score);
+  --t-opp-score: var(--kia-opp-score);
+  --t-result-bg: var(--kia-result-bg);
+  --t-result-fg: var(--kia-result-fg);
+  --t-grid: var(--kia-grid);
+  --t-stamp: var(--kia-stamp);
+  --t-stamp-ring: var(--kia-stamp-ring);
+}
+
+[data-team="kt"] {
+  --t-point: var(--kt-point);
+  --t-point-ui: var(--kt-point-ui);
+  --t-point-text: var(--kt-point-text);
+  --t-on-point: var(--kt-on-point);
+  --t-btn-bg: var(--kt-btn-bg);
+  --t-btn-fg: var(--kt-btn-fg);
+  --t-btn-border: var(--kt-btn-border);
+  --t-card-bg: var(--kt-card-bg);
+  --t-card-fg: var(--kt-card-fg);
+  --t-card-fg-small: var(--kt-card-fg-small);
+  --t-my-score: var(--kt-my-score);
+  --t-opp-score: var(--kt-opp-score);
+  --t-result-bg: var(--kt-result-bg);
+  --t-result-fg: var(--kt-result-fg);
+  --t-grid: var(--kt-grid);
+  --t-stamp: var(--kt-stamp);
+  --t-stamp-ring: var(--kt-stamp-ring);
+}
+
+[data-team="samsung"] {
+  --t-point: var(--samsung-point);
+  --t-point-ui: var(--samsung-point-ui);
+  --t-point-text: var(--samsung-point-text);
+  --t-on-point: var(--samsung-on-point);
+  --t-btn-bg: var(--samsung-btn-bg);
+  --t-btn-fg: var(--samsung-btn-fg);
+  --t-btn-border: var(--samsung-btn-border);
+  --t-card-bg: var(--samsung-card-bg);
+  --t-card-fg: var(--samsung-card-fg);
+  --t-card-fg-small: var(--samsung-card-fg-small);
+  --t-my-score: var(--samsung-my-score);
+  --t-opp-score: var(--samsung-opp-score);
+  --t-result-bg: var(--samsung-result-bg);
+  --t-result-fg: var(--samsung-result-fg);
+  --t-grid: var(--samsung-grid);
+  --t-stamp: var(--samsung-stamp);
+  --t-stamp-ring: var(--samsung-stamp-ring);
+}
+
+[data-team="kiwoom"] {
+  --t-point: var(--kiwoom-point);
+  --t-point-ui: var(--kiwoom-point-ui);
+  --t-point-text: var(--kiwoom-point-text);
+  --t-on-point: var(--kiwoom-on-point);
+  --t-btn-bg: var(--kiwoom-btn-bg);
+  --t-btn-fg: var(--kiwoom-btn-fg);
+  --t-btn-border: var(--kiwoom-btn-border);
+  --t-card-bg: var(--kiwoom-card-bg);
+  --t-card-fg: var(--kiwoom-card-fg);
+  --t-card-fg-small: var(--kiwoom-card-fg-small);
+  --t-my-score: var(--kiwoom-my-score);
+  --t-opp-score: var(--kiwoom-opp-score);
+  --t-result-bg: var(--kiwoom-result-bg);
+  --t-result-fg: var(--kiwoom-result-fg);
+  --t-grid: var(--kiwoom-grid);
+  --t-stamp: var(--kiwoom-stamp);
+  --t-stamp-ring: var(--kiwoom-stamp-ring);
+}
+
+[data-team="hanwha"] {
+  --t-point: var(--hanwha-point);
+  --t-point-ui: var(--hanwha-point-ui);
+  --t-point-text: var(--hanwha-point-text);
+  --t-on-point: var(--hanwha-on-point);
+  --t-btn-bg: var(--hanwha-btn-bg);
+  --t-btn-fg: var(--hanwha-btn-fg);
+  --t-btn-border: var(--hanwha-btn-border);
+  --t-card-bg: var(--hanwha-card-bg);
+  --t-card-fg: var(--hanwha-card-fg);
+  --t-card-fg-small: var(--hanwha-card-fg-small);
+  --t-my-score: var(--hanwha-my-score);
+  --t-opp-score: var(--hanwha-opp-score);
+  --t-result-bg: var(--hanwha-result-bg);
+  --t-result-fg: var(--hanwha-result-fg);
+  --t-grid: var(--hanwha-grid);
+  --t-stamp: var(--hanwha-stamp);
+  --t-stamp-ring: var(--hanwha-stamp-ring);
+}

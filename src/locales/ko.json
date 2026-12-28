@@ -1,0 +1,23 @@
+{
+  "app.name": "빙고링",
+  "tab.label": "주요 메뉴",
+  "tab.plans": "원정 계획",
+  "tab.home": "홈",
+  "tab.records": "내 기록",
+  "common.back": "뒤로",
+  "home.title": "어느 구장으로 가세요?",
+  "home.my": "MY",
+  "stadium.homeTeams": "홈팀",
+  "plans.empty": "아직 원정 계획이 없어요.",
+  "plans.emptyAction": "구장 고르러 가기",
+  "records.empty": "아직 남긴 원정 기록이 없어요.",
+  "my.title": "MY",
+  "my.team": "응원팀",
+  "team.title": "응원팀 설정",
+  "team.help": "고른 팀 색으로 앱이 바뀌어요.",
+  "team.none": "고르지 않음",
+  "notFound.title": "없는 화면이에요.",
+  "notFound.action": "홈으로 가기",
+  "error.title": "화면을 열지 못했어요. 다시 시도해 주세요.",
+  "error.action": "다시 시도"
+}
