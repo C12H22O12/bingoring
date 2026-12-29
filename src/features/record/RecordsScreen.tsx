@@ -11,7 +11,7 @@ import { TabHeader } from '../../components/TopBar';
 import { fullDate } from '../../domain/dates';
 import { isHomeGame, opponent, outcomeOf, progress, scores, type Plan } from '../../domain/plan';
 import { formatRate } from '../../domain/results';
-import { TEAM_SHORT } from '../../domain/teams';
+import { teamShort } from '../../domain/teams';
 import { t } from '../../locales';
 import { useTeam } from '../../platform/settings';
 import { rateOf, tally, useRecords } from './useRecords';
@@ -80,7 +80,7 @@ function RecordRow({ plan }: { plan: Plan }) {
         <ResultCircle outcome={outcome} />
         <span className="min-w-0 flex-1">
           <span className="block font-medium">{t(isHomeGame(plan) ? 'record.homeTitle' : 'record.awayTitle', { place: findStadium(plan.stadiumId)!.shortName })}</span>
-          <span className="num block text-ink-muted">{fullDate(plan.visitDate)} · vs {TEAM_SHORT[opponent(plan)]}</span>
+          <span className="num block text-ink-muted">{fullDate(plan.visitDate)} · vs {teamShort(opponent(plan))}</span>
         </span>
         {score && <span className={`num text-title-lg font-bold ${outcome === 'win' ? 'text-point-text' : ''}`}>{score.mine}:{score.theirs}</span>}
       </Link>

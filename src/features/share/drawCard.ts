@@ -2,6 +2,7 @@ import { STADIUM_ART } from '../../components/art/stadiumArt';
 import type { ShareSettings } from '../../domain/plan';
 import type { Outcome } from '../../domain/results';
 import type { StadiumId } from '../../domain/stadiums';
+import { t } from '../../locales';
 import { JAMSIL_LETTERS, JAMSIL_WALL } from './panelArt';
 
 /* One renderer for the preview and the saved file, so they cannot differ. */
@@ -16,7 +17,7 @@ export type CardModel = {
   city: string; // latin, on the stamp
   title: string;
   date: string; // 09.10
-  longDate: string; // 2026.09.10 (목)
+  longDate: string; // 2026.09.10 and the weekday
   time: string | null;
   myName: string;
   opponent: string;
@@ -48,7 +49,7 @@ const NUM = '"Barlow Condensed", "Pretendard Variable", sans-serif';
 
 /** Canvas does not wait for web fonts by itself. */
 export const loadCardFonts = (model: CardModel) => {
-  const text = [model.title, model.stadium, model.myName, model.opponent, model.longDate, model.city, '승패무vs야구장취소경기BINGORING·'].join('');
+  const text = [model.title, model.stadium, model.myName, model.opponent, model.longDate, model.city, ...Object.values(RESULT_LABEL), t('card.cancelled'), 'vsBINGORING·'].join('');
   return Promise.all([500, 700, 800].map((w) => document.fonts.load(`${w} 20px ${BODY}`, text)).concat(document.fonts.load(`500 20px ${NUM}`, '0123456789:.')));
 };
 
@@ -64,7 +65,7 @@ function write(ctx: Ctx, text: string, x: number, y: number, { font, color, alig
   return ctx.measureText(text).width;
 }
 
-const RESULT_LABEL: Partial<Record<Outcome, string>> = { win: '승', loss: '패', draw: '무' };
+const RESULT_LABEL: Partial<Record<Outcome, string>> = { win: t('card.win'), loss: t('card.loss'), draw: t('card.draw') };
 
 const LAYOUT = {
   '4:5': { pad: 24, top: 43, score: 92, scoreY: 146, scoreGap: 10, name: 20, nameY: 182, circle: 32, stamp: 118, stampAt: { x: 278, y: 190 }, tilt: -6, panel: 176, inset: 20 },
@@ -103,7 +104,7 @@ export function drawCard(ctx: Ctx, model: CardModel, settings: ShareSettings, ph
     ctx.globalAlpha = 1;
     write(ctx, String(model.score.theirs), x, L.scoreY, { font, color: photo ? '#d9d7d2' : colors['opp-score'] });
   } else {
-    write(ctx, model.cancelled ? '경기 취소' : model.stadium, 28, L.scoreY - L.score * 0.18, { font: `700 ${story ? 44 : 34}px ${BODY}`, color: fg });
+    write(ctx, model.cancelled ? t('card.cancelled') : model.stadium, 28, L.scoreY - L.score * 0.18, { font: `700 ${story ? 44 : 34}px ${BODY}`, color: fg });
   }
   const baseline = L.nameY + L.name * 0.36;
   let x = 28 + write(ctx, model.myName, 28, baseline, { font: `700 ${L.name}px ${BODY}`, color: small }) + 10;

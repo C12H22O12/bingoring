@@ -5,7 +5,8 @@ import { StadiumArt } from '../../components/art/StadiumArt';
 import { primaryButton, textButton } from '../../components/buttons';
 import { Icon } from '../../components/Icon';
 import { BottomBar, Screen } from '../../components/Screen';
-import { DEFAULT_CELLS, DEFAULT_SHARE } from '../../domain/plan';
+import { DEFAULT_SHARE, defaultCells } from '../../domain/plan';
+import { teamShort } from '../../domain/teams';
 import type { StadiumId } from '../../domain/stadiums';
 import { t } from '../../locales';
 import { finishOnboarding } from '../../platform/settings';
@@ -20,8 +21,8 @@ const PAGES = [
 ] as const;
 
 const SAMPLE: CardModel = {
-  team: 'ink', stadiumId: 'jamsil', stadium: '잠실야구장', city: 'SEOUL', title: '잠실 원정', date: '09.10', longDate: '', time: null,
-  myName: '삼성', opponent: 'LG', score: { mine: 5, theirs: 2 }, cancelled: false, outcome: 'win', isHome: false,
+  team: 'ink', stadiumId: 'jamsil', stadium: t('onboarding.3.stadium'), city: 'SEOUL', title: t('record.awayTitle', { place: t('onboarding.3.place') }), date: '09.10', longDate: '', time: null,
+  myName: teamShort('samsung'), opponent: teamShort('lg'), score: { mine: 5, theirs: 2 }, cancelled: false, outcome: 'win', isHome: false,
   cells: ['done', 'done', 'done', 'done', 'done', 'done', 'done', 'missed', 'missed'],
 };
 
@@ -118,7 +119,7 @@ function GuideCard() {
           ))}
         </ul>
       </div>
-      <StadiumPill id="sajik" name="사직야구장" className="top-15 right-7" />
+      <StadiumPill id="sajik" name={t('onboarding.1.stadium')} className="top-15 right-7" />
     </div>
   );
 }
@@ -129,14 +130,14 @@ function BoardCard() {
       <div className={`${CARD} top-22 left-[50px] w-[290px] pt-10`}>
         <Stitches />
         <div className="grid grid-cols-3 gap-2">
-          {[...DEFAULT_CELLS, '', ''].map((title, i) => (
+          {[...defaultCells(), '', ''].map((title, i) => (
             <span key={i} className={`grid aspect-square place-items-center rounded-8 p-1 text-center text-[0.875rem] leading-tight ${i < 2 ? 'border-2 border-ink font-bold' : title ? 'border border-line bg-panel font-medium' : 'border-[1.5px] border-ink'}`}>
               {title || <Icon name="plus" />}
             </span>
           ))}
         </div>
       </div>
-      <StadiumPill id="gwangju" name="챔피언스필드" className="top-15 right-7" />
+      <StadiumPill id="gwangju" name={t('onboarding.2.stadium')} className="top-15 right-7" />
       <span className="absolute right-5 bottom-2 flex min-h-10 items-center gap-2 rounded-full bg-bg px-3 text-caption font-medium shadow-float">
         <Icon name="check" className="size-5" />{t('onboarding.2.note')}
       </span>

@@ -11,7 +11,7 @@ import { TopBar } from '../../components/TopBar';
 import { useSheet } from '../../components/useSheet';
 import { fullDate, weekday } from '../../domain/dates';
 import { isHomeGame, opponent, outcomeOf, progress, scores } from '../../domain/plan';
-import { TEAM_SHORT } from '../../domain/teams';
+import { teamShort } from '../../domain/teams';
 import { t } from '../../locales';
 import { deletePlan, usePhotos } from '../../platform/store';
 import { usePlanParam } from '../plan/usePlanParam';
@@ -53,9 +53,9 @@ export function RecordScreen() {
         </div>
         <div className="relative flex items-center justify-between gap-3">
           <p className="flex items-center gap-2 text-section font-bold">
-            {TEAM_SHORT[plan.team ?? plan.awayTeam]}
+            {teamShort(plan.team ?? plan.awayTeam)}
             {score && plan.team && <span className="rounded-full bg-bg text-ink"><ResultCircle outcome={outcome} /></span>}
-            <span className="font-medium">vs {TEAM_SHORT[opponent(plan)]}</span>
+            <span className="font-medium">vs {teamShort(opponent(plan))}</span>
           </p>
           <button type="button" className={`${smallButton} bg-bg`} onClick={() => open('score')}>{t(plan.result ? 'record.editScore' : 'record.addScore')}</button>
         </div>

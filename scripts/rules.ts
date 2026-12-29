@@ -5,15 +5,6 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
-/** Existing breaches, by file and line count. New ones fail; lower or remove an entry when you fix it. */
-const KNOWN_COPY: Record<string, number> = {
-  'src/domain/dates.ts': 1,
-  'src/domain/plan.ts': 2,
-  'src/domain/teams.ts': 11,
-  'src/features/onboarding/OnboardingScreen.tsx': 4,
-  'src/features/share/drawCard.ts': 3,
-  'src/features/stadium/Calendar.tsx': 2,
-};
 /** Not copy: letters that are part of the artwork. Written as path:pattern. */
 const COPY_ALLOWED = ['src/features/share/panelArt.ts:JAMSIL_LETTERS'];
 /** White on photos is drawn on a canvas, where token classes do not apply. */
@@ -33,11 +24,10 @@ const code = (text: string) =>
   text.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' ')).replace(/(^|[^:])\/\/.*/g, '$1');
 
 for (const path of files.filter((f) => /^src\/.*\.tsx?$/.test(f) && !f.includes('.test.'))) {
-  const copy: string[] = [];
   code(read(path)).split('\n').forEach((line, i) => {
     const at = (rule: string) => `${path}:${i + 1} — ${rule} — ${line.trim().slice(0, 90)}`;
     if (/[가-힣]/.test(line) && !COPY_ALLOWED.some((a) => path === a.split(':')[0] && new RegExp(a.split(':')[1]).test(line))) {
-      copy.push(at('Korean copy belongs in src/locales/ko.json'));
+      breaches.push(at('Korean copy belongs in src/locales/ko.json'));
     }
     if (/#[0-9a-fA-F]{3,8}\b/.test(line) && !COLOUR_ALLOWED.includes(path)) breaches.push(at('raw colour, use a token'));
     if (/\bteam\w*(\?\.id)?\s*[!=]==\s*['"]/i.test(line) && path.endsWith('.tsx')) breaches.push(at('no branching on a team'));
@@ -45,9 +35,6 @@ for (const path of files.filter((f) => /^src\/.*\.tsx?$/.test(f) && !f.includes(
       if (!HOSTS_ALLOWED.includes(host)) breaches.push(at(`outside address ${host}`));
     }
   });
-  const known = KNOWN_COPY[path] ?? 0;
-  if (copy.length > known) breaches.push(...copy, `${path} — ${known} known, ${copy.length} found`);
-  if (copy.length < known) breaches.push(`scripts/rules.ts — lower KNOWN_COPY for ${path} to ${copy.length}`);
 }
 
 // Secrets. The pattern is split so that this file does not match itself.
