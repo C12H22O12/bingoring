@@ -20,6 +20,9 @@ jobs:
       - run: npm run check
       - name: Known vulnerabilities in what we ship
         run: npm audit --omit=dev --audit-level=high
+      - name: Known vulnerabilities in development packages (shown, does not block)
+        continue-on-error: true
+        run: npm audit
   database:
     runs-on: ubuntu-latest
     services:

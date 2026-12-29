@@ -4,7 +4,7 @@ An app for planning KBO away-game trips. Web first; packaged for iOS and Android
 
 ## Run
 
-Needs Node 24 (`.nvmrc`).
+Needs Node 24.24.0 or newer (`nvm install` reads `.nvmrc`). An older one stops `npm install`.
 
 ```bash
 npm install

@@ -4,6 +4,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly, day: monday, timezone: Asia/Seoul }
+    cooldown: { default-days: 3 } # same wait as .npmrc; security updates do not wait
     groups: { npm-minor-patch: { update-types: [minor, patch] } }
     ignore: [{ dependency-name: '*', update-types: ['version-update:semver-major'] }]
   - package-ecosystem: github-actions

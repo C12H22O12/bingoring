@@ -52,6 +52,19 @@ One type and one risk on every issue.
 - Conflicts: merge `main` into the branch, no rebase. If both sides only added lines, keep both. Otherwise stop and ask.
 - One session per branch. Two sessions run together only when their file lists do not overlap.
 
+## Versions
+
+CI and Cloudflare build with exact versions of Node, npm and wrangler, because Cloudflare's defaults can be older than the last security update. On your own machine a newer Node 24 is fine. Change Node in `.nvmrc` and `engines` together, npm in `packageManager`.
+
+| When | What |
+|---|---|
+| Every PR | `npm audit` in CI. High or critical in what we ship blocks; development packages are only shown |
+| Every Monday | Dependabot PR for minor and patch updates of packages and actions. It does not cover Node or npm |
+| Start of a stage, and after a Node security release | Node, npm, `npm audit`, `npm outdated` |
+| Every quarter | Major versions, one issue each |
+
+A new package with an install script stops the install. Read the script, then list the package in `allowScripts`: `false` if it works without, `true` only if it does not.
+
 ## Reporting to hj
 
 Short, in Korean, in this order: what now works, what was checked and the result, what was not checked, what hj has to decide or do. "Done" comes with evidence. Something only a phone can show is never reported as confirmed.
@@ -69,6 +82,7 @@ Issues, comments and commits too. No keys, no personal data, no names or terms f
 | Claude does not skip hooks, force push or merge | `.claude/hooks/guard.mjs`, `.claude/settings.json` |
 | Checks pass before Claude stops with uncommitted work | `.claude/hooks/stop.mjs` |
 | Copy, colours, team branches, outside addresses, secrets, table access, merged migrations | `npm run rules` (`scripts/rules.ts`) |
+| Old Node, unreviewed install scripts, choosing a version younger than three days | `.npmrc` (`npm ci` does not check the age of locked versions) |
 | Types, lint, rules, tests and build on every PR | `npm run check` in CI |
 
 The hooks in `.githooks` turn on with `npm install`. They catch slips, not intent; a branch rule on GitHub is what truly closes `main`.
