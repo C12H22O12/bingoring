@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { Icon } from '../../components/Icon';
 import { Screen } from '../../components/Screen';
 import { TopBar } from '../../components/TopBar';
-import { TEAM_NAMES } from '../../domain/teams';
+import { teamName } from '../../domain/teams';
 import { t } from '../../locales';
 import { useTeam } from '../../platform/settings';
 import { REPORT_FORM_URL } from './report';
@@ -11,7 +11,7 @@ export function MyScreen() {
   const team = useTeam();
   return (
     <Screen title={t('my.title')} header={<TopBar band title={t('my.title')} backTo="/" />}>
-      <Row to="/my/team" label={t('my.team')} value={team ? TEAM_NAMES[team] : t('team.none')} swatch />
+      <Row to="/my/team" label={t('my.team')} value={team ? teamName(team) : t('team.none')} swatch />
       {REPORT_FORM_URL && <Row to="/my/suggest" label={t('my.suggest')} />}
       <Row to="/my/version" label={t('my.version')} value={__APP_VERSION__} />
       <Row to="/my/clear" label={t('my.clear')} />

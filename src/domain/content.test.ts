@@ -4,7 +4,7 @@ import games from '../../content/games.json';
 import missions from '../../content/missions.json';
 import stadiums from '../../content/stadiums.json';
 import { factFileSchema, gameFileSchema, missionFileSchema } from './content';
-import { DEFAULT_CELLS } from './plan';
+import { defaultCells } from './plan';
 import { stadiumFileSchema } from './stadiums';
 
 it.each([
@@ -31,5 +31,5 @@ it('rejects a fact without a source or a check date', () => {
 
 it('has unique fact ids, and the default board uses listed missions', () => {
   expect(new Set(facts.map((f) => f.id)).size).toBe(facts.length);
-  expect(missions.map((m) => m.title)).toEqual(expect.arrayContaining(DEFAULT_CELLS));
+  expect(missions.map((m) => m.title)).toEqual(expect.arrayContaining(defaultCells()));
 });

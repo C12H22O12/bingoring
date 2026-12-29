@@ -1,10 +1,10 @@
 import { findStadium } from '../../app/content';
 import { ddayLabel, monthDay, weekday } from '../../domain/dates';
 import { opponent, type Plan } from '../../domain/plan';
-import { TEAM_SHORT } from '../../domain/teams';
+import { teamShort } from '../../domain/teams';
 import { t } from '../../locales';
 
-export const matchName = (plan: Plan) => t('plan.match', { stadium: findStadium(plan.stadiumId)!.name, opponent: TEAM_SHORT[opponent(plan)] });
+export const matchName = (plan: Plan) => t('plan.match', { stadium: findStadium(plan.stadiumId)!.name, opponent: teamShort(opponent(plan)) });
 
 export const PlanBand = ({ plan }: { plan: Plan }) => (
   <section className="band flex flex-none items-center justify-between gap-3 px-5 pt-1 pb-5">

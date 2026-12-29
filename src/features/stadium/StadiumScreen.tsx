@@ -6,7 +6,7 @@ import { Screen } from '../../components/Screen';
 import { TopBar } from '../../components/TopBar';
 import { useSheet } from '../../components/useSheet';
 import { CATEGORIES } from '../../domain/content';
-import { TEAM_SHORT } from '../../domain/teams';
+import { teamShort } from '../../domain/teams';
 import { t } from '../../locales';
 import { useTeam } from '../../platform/settings';
 import { usePlan, usePlans } from '../../platform/store';
@@ -29,7 +29,7 @@ export function StadiumScreen() {
   return (
     <Screen title={stadium.name} header={<TopBar band title={stadium.name} subtitle={stadium.city} backTo={copyFrom ? '/plans' : '/'} />}>
       <div className="flex flex-none items-center gap-3 bg-panel px-5 text-caption">
-        <span className="flex-1 py-3">{t('stadium.homeOf', { teams: stadium.homeTeams.map((id) => TEAM_SHORT[id]).join(' · ') })}</span>
+        <span className="flex-1 py-3">{t('stadium.homeOf', { teams: stadium.homeTeams.map((id) => teamShort(id)).join(' · ') })}</span>
         <a href={`https://map.kakao.com/link/search/${encodeURIComponent(stadium.mapQuery)}`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 underline underline-offset-3">
           {t('stadium.map')}<Icon name="external" className="size-4" />
         </a>

@@ -6,7 +6,7 @@ import { TabBar } from '../../components/TabBar';
 import { iconButton } from '../../components/TopBar';
 import { daysUntil, ddayLabel, monthDay, weekday } from '../../domain/dates';
 import { isRecord, opponent, progress } from '../../domain/plan';
-import { TEAM_SHORT } from '../../domain/teams';
+import { teamShort } from '../../domain/teams';
 import { t } from '../../locales';
 import { hasOnboarded, useTeam } from '../../platform/settings';
 import { usePlans } from '../../platform/store';
@@ -59,7 +59,7 @@ function NextTrip() {
     <section className="band flex flex-none items-center gap-3 px-5 pb-4">
       <span className="num grid h-14 min-w-14 place-items-center rounded-12 bg-bg px-2 text-title-lg font-bold text-point-text">{ddayLabel(next.visitDate)}</span>
       <div className="min-w-0 flex-1">
-        <p className="text-section font-bold">{t('plan.match', { stadium: findStadium(next.stadiumId)!.shortName, opponent: TEAM_SHORT[opponent(next)] })}</p>
+        <p className="text-section font-bold">{t('plan.match', { stadium: findStadium(next.stadiumId)!.shortName, opponent: teamShort(opponent(next)) })}</p>
         <p className="num text-body font-medium">
           {monthDay(next.visitDate)} ({weekday(next.visitDate)}) {next.startTime}
         </p>

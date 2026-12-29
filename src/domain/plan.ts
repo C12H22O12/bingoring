@@ -1,3 +1,4 @@
+import { t } from '../locales';
 import { BOARD_SIZE } from './board';
 import { daysUntil, today, toMinutes } from './dates';
 import { resolveOutcome, type Outcome } from './results';
@@ -45,8 +46,8 @@ export type Plan = {
   deletedAt: string | null;
 };
 
-export const DEFAULT_CELLS = ['구장 앞 식사', '카페 들르기', '원정 응원석', '짐 보관', '구장 먹거리', '경기 후 식사', '응원 사진'];
-export const DEFAULT_SUPPLIES = ['티켓', '응원 유니폼', '보조 배터리', '우산', '물', '신분증'];
+export const defaultCells = () => t('default.cells').split(', ');
+const defaultSupplies = () => t('default.supplies').split(', ');
 export const DEFAULT_SHARE: ShareSettings = {
   ratio: '4:5', photoId: null, zoom: 1, photoX: 50, photoY: 50, dim: true, stamp: true, stampAt: null, art: true,
 };
@@ -64,8 +65,8 @@ export type NewPlan = Pick<Plan, 'stadiumId' | 'visitDate' | 'startTime' | 'home
 
 /** `copyFrom` reuses the board, `supplies` the last packing list. Checks, memos and photos are never copied. */
 export function createPlan(input: NewPlan, copyFrom?: Plan, lastSupplies?: Supply[]): Plan {
-  const titles = copyFrom ? copyFrom.cells.map((c) => c.title) : DEFAULT_CELLS;
-  const supplies = (copyFrom?.supplies ?? lastSupplies)?.filter((s) => !s.deletedAt).map((s) => s.name) ?? DEFAULT_SUPPLIES;
+  const titles = copyFrom ? copyFrom.cells.map((c) => c.title) : defaultCells();
+  const supplies = (copyFrom?.supplies ?? lastSupplies)?.filter((s) => !s.deletedAt).map((s) => s.name) ?? defaultSupplies();
   return {
     ...input,
     id: crypto.randomUUID(),

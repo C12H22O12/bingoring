@@ -4,7 +4,7 @@ import { Field, inputBox } from '../../components/Field';
 import { Sheet } from '../../components/Sheet';
 import { Switch } from '../../components/Switch';
 import type { Plan } from '../../domain/plan';
-import { TEAM_SHORT } from '../../domain/teams';
+import { teamShort } from '../../domain/teams';
 import { t } from '../../locales';
 import { updatePlan } from '../../platform/store';
 
@@ -30,9 +30,9 @@ export function ScoreSheet({ plan, onClose }: { plan: Plan; onClose: () => void 
     <Sheet title={t('score.title')} onClose={onClose}>
       <form className="grid gap-4" onSubmit={(event) => { event.preventDefault(); if (result) save(result); }}>
         <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-3">
-          <Field label={t('score.of', { team: TEAM_SHORT[plan.awayTeam] })}>{input(away, setAway)}</Field>
+          <Field label={t('score.of', { team: teamShort(plan.awayTeam) })}>{input(away, setAway)}</Field>
           <span className="num pb-4 text-title-lg text-ink-muted">:</span>
-          <Field label={t('score.of', { team: TEAM_SHORT[plan.homeTeam] })}>{input(home, setHome)}</Field>
+          <Field label={t('score.of', { team: teamShort(plan.homeTeam) })}>{input(home, setHome)}</Field>
         </div>
         <div className="flex items-center justify-between"><span className="font-medium">{t('score.cancelled')}</span><Switch label={t('score.cancelled')} checked={cancelled} onChange={setCancelled} /></div>
         <button type="submit" className={primaryButton} disabled={!result}>{t('common.save')}</button>

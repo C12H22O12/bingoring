@@ -7,7 +7,7 @@ import type { ScheduledGame } from '../../domain/content';
 import { daysUntil, fullDate, weekday } from '../../domain/dates';
 import { createPlan, liveSupplies, type Plan } from '../../domain/plan';
 import type { Stadium } from '../../domain/stadiums';
-import { TEAM_IDS, TEAM_SHORT, type TeamId } from '../../domain/teams';
+import { TEAM_IDS, teamShort, type TeamId } from '../../domain/teams';
 import { t } from '../../locales';
 import { useTeam } from '../../platform/settings';
 import { addPlan, getPlans } from '../../platform/store';
@@ -44,21 +44,21 @@ export function GameSheet({ stadium, date, game, copyFrom, onClose }: {
     <Sheet title={t('game.title', { place: stadium.name })} subtitle={`${fullDate(date)} (${weekday(date)})${game ? ` ${game.time}` : ''}`} onClose={onClose}>
       <form className="grid gap-4" onSubmit={(event) => { event.preventDefault(); void create(); }}>
         <p className="flex items-center justify-center gap-4 rounded-12 bg-panel py-4 text-title-lg font-bold">
-          <span className={awayTeam === team ? 'text-point-text' : ''}>{TEAM_SHORT[awayTeam]}</span>
+          <span className={awayTeam === team ? 'text-point-text' : ''}>{teamShort(awayTeam)}</span>
           <span className="num text-num font-medium text-ink-muted">VS</span>
-          <span className={homeTeam === team ? 'text-point-text' : ''}>{TEAM_SHORT[homeTeam]}</span>
+          <span className={homeTeam === team ? 'text-point-text' : ''}>{teamShort(homeTeam)}</span>
         </p>
         {!game && (
           <>
             <div className="grid grid-cols-2 gap-3">
               <Field label={t('game.awayTeam')}>
                 <select className={inputBox} value={awayTeam} onChange={(event) => setAwayTeam(event.target.value as TeamId)}>
-                  {visitors.map((id) => <option key={id} value={id}>{TEAM_SHORT[id]}</option>)}
+                  {visitors.map((id) => <option key={id} value={id}>{teamShort(id)}</option>)}
                 </select>
               </Field>
               <Field label={t('game.homeTeam')}>
                 <select className={inputBox} value={homeTeam} disabled={stadium.homeTeams.length === 1} onChange={(event) => setHomeTeam(event.target.value as TeamId)}>
-                  {stadium.homeTeams.map((id) => <option key={id} value={id}>{TEAM_SHORT[id]}</option>)}
+                  {stadium.homeTeams.map((id) => <option key={id} value={id}>{teamShort(id)}</option>)}
                 </select>
               </Field>
             </div>

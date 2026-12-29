@@ -1,12 +1,14 @@
 /* Dates are 'YYYY-MM-DD' and times 'HH:MM', both in Korea. */
 
+import { t } from '../locales';
+
 export const today = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(now);
 
 const utc = (date: string) => Date.parse(`${date}T00:00:00Z`);
 const DAY = 86_400_000;
 
 export const daysUntil = (date: string, from = today()) => Math.round((utc(date) - utc(from)) / DAY);
-export const weekday = (date: string) => '일월화수목금토'[new Date(utc(date)).getUTCDay()];
+export const weekday = (date: string) => t('date.weekdays')[new Date(utc(date)).getUTCDay()];
 export const monthDay = (date: string) => date.slice(5).replace('-', '.');
 export const fullDate = (date: string) => date.replaceAll('-', '.');
 
