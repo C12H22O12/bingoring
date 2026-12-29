@@ -1,25 +1,32 @@
-# Working in this repository
+# 빙고링
 
-- Code, commits and PRs in English. User-facing copy in Korean, 해요체, only in `src/locales/ko.json`.
-- How work runs, from issue to report, and when to stop and ask: `docs/workflow.md`. Read it before starting a task.
-- Before pushing: `npm run check`. If `supabase/` changed: `npm run test:db`.
-- Branch from `main` as `type/issue-verb-object`; one PR per topic, always to `main`. Never push to `main`. hj merges.
-- Say what was not checked. Only a real phone can confirm the items in `docs/device-checklist.md`.
-- When hj decides something, add it to `docs/decisions.md`.
+KBO 원정 직관 여행을 계획하는 앱. 구장 정보가 본체이고 3×3 빙고는 그 위의 기능이다. 기준 사용자는 처음 온 원정 팬이다.
 
-## Design
-- Use token utilities (`bg-point`, `text-ink-muted`, `rounded-12`). No raw colours, no Tailwind default palette. Change values in `src/styles/tokens.css` only.
-- Team colour comes from `data-team`. Never branch on a team in a component.
-- Touch targets are at least 44px. Text is at least 14px. Respect `prefers-reduced-motion`.
-- Behaviour-heavy parts (sheet, dialog, toast) will use shadcn, restyled with our tokens.
-- The Figma Make prototype is a visual reference. Do not copy its code; its state and links are fake.
+## 일하는 방식
 
-- Text on the share card is drawn on a canvas (`src/features/share/drawCard.ts`); preview and saved file use the same code.
+- 작업을 시작하기 전에 `docs/harness/README.md`를 읽는다. 순서, 멈춤 조건, 검수가 있다. 브랜치·이슈·PR은 `docs/harness/협업.md`, 역할은 `docs/harness/역할.md`.
+- **hj 승인을 두 번 받는다: ① 계획 ② 커밋·push·PR.** 병합은 hj가 한다.
+- **이슈, PR, 커밋, 댓글, 문서는 한국어로 쓴다.** 코드, 코드 주석, 테스트 이름, 브랜치 이름은 영어. 화면 문구는 한국어 해요체로 `src/locales/ko.json`에만 둔다.
+- 이슈 하나 = 브랜치 하나 = PR 하나 = 작업 세션 하나. PR은 항상 `main`으로 연다.
+- push 전에 `npm run check`. `supabase/`를 고쳤으면 `npm run test:db`도.
+- 확인하지 못한 것은 못 했다고 쓴다. `docs/harness/실기기-체크리스트.md`에 있는 것은 휴대폰에서만 확인된다.
+- 결정과 바뀐 것은 `docs/changes/`에 조각 하나로 남긴다. `docs/VERSION.md`는 직접 고치지 않는다.
+- 공개 레포다. 비밀 키, 개인 정보, 기획서 원문을 넣지 않는다.
 
-## Data
-- Stadium facts live in `content/facts.json` with a source and a check date. Never invent one, and never copy the prototype's sample data. Unknown means absent, and the screen shows nothing for it.
-- A score typed by the user beats a collected one. Unfinished games are never guessed.
-- Plans and records save on the device first, then sync. Newest edit wins per cell. Deletes are marks (`deleted_at`).
-- Every new table needs row level security and a case in `supabase/tests/access.test.sql`.
-- Merged migrations are never edited; add a new one.
-- No secrets in the repository. The Supabase service key is for server functions only.
+## 디자인
+
+- 토큰 클래스를 쓴다(`bg-point`, `text-ink-muted`, `rounded-12`). 색상 값을 직접 쓰지 않고, Tailwind 기본 색도 쓰지 않는다. 값은 `src/styles/tokens.css`에서만 바꾼다.
+- 팀 색은 `data-team`에서 온다. 컴포넌트에서 팀으로 분기하지 않는다.
+- 누르는 곳은 44px 이상, 글자는 14px 이상. `prefers-reduced-motion`을 따른다.
+- 시트, 대화 상자, 토스트처럼 동작이 많은 부품은 shadcn을 우리 토큰으로 바꿔 쓴다.
+- Figma Make 시제품은 시각 참고다. 코드를 가져오지 않는다. 상태와 링크가 가짜다.
+- 공유 카드의 글자는 캔버스에 그린다(`src/features/share/drawCard.ts`). 미리보기와 저장 파일이 같은 코드를 쓴다.
+
+## 데이터
+
+- 구장 정보는 출처, 확인일과 함께 `content/facts.json`에 둔다. 지어내지 않고, 시제품의 예시도 가져오지 않는다. 모르면 비우고, 화면에도 보이지 않는다.
+- 직접 입력한 점수가 수집한 점수보다 우선한다. 끝나지 않은 경기는 짐작하지 않는다.
+- 계획과 기록은 기기에 먼저 저장하고 나중에 맞춘다. 칸마다 가장 새로운 수정이 이긴다. 삭제는 표시(`deleted_at`)로 한다.
+- 새 테이블에는 권한 규칙과 `supabase/tests/access.test.sql`의 사례가 필요하다.
+- 병합된 마이그레이션은 고치지 않고 새로 더한다.
+- 비밀 값은 레포에 넣지 않는다. Supabase 서비스 키는 서버 함수에서만 쓴다.

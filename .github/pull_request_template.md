@@ -1,25 +1,37 @@
 Closes #
 
-<!-- One or two sentences: what someone using the app notices. -->
+<!-- 쓰는 사람이 느낄 변화 한두 문장 -->
 
-## What changed
+## 요구사항 번호 출처
 
-## Checked
+<!-- 본문에 나온 번호가 어느 문서의 것인지. 없으면 「없음」. -->
 
-<!-- The command or method, and the result. Before and after in a table when something was measured. -->
+## 한 일
+
+## 확인한 것
+
+<!-- 명령이나 방법, 그리고 결과. 잰 값이 있으면 전후를 표로. -->
 
 - `npm run check`:
-- Screens (sizes, teams, states):
-- Issue "Done when": n/n, evidence in the issue comment
+- 화면(크기, 팀, 상태):
+- 리뷰(`change-review`): 지적 n건, 고친 것 / 고치지 않은 것과 이유
+- 요청·디자인 대조: 댓글 링크, 「다름」 n건 / 해당 없음
+- 이슈 끝 기준: n/n 체크, 근거 댓글 링크
 
-## Not checked
+## 확인하지 못한 것
 
-<!-- Say it here, never leave it out. Phone-only items point to docs/device-checklist.md. -->
+<!-- 빼지 말고 적어요. 휴대폰에서만 알 수 있는 것은 「실기기 확인 필요: D-…」. -->
 
-## For hj to decide
+## 문서 변경
 
-<!-- The question, the options, and which one this PR uses for now. Or "None". -->
+<!-- 버전 기록 조각: docs/changes/<이슈번호>-<짧은-이름>.md -->
 
-## Changed outside the plan
+## hj가 정할 것
 
-<!-- Conflicts: file, both sides, which was kept and why. Or "None". -->
+## AI가 직접 고친 것
+
+<!-- 계획 밖에서 고친 것과 충돌: 파일, 양쪽 내용, 고른 쪽, 이유. 없으면 「없음」. -->
+
+## PM 검수
+
+- 판정:
