@@ -1,15 +1,15 @@
 ---
-description: Look at the changed screens the way a phone shows them
-argument-hint: [screen…] (default: every screen the branch changed)
+description: 바뀐 화면을 휴대폰 크기로 본다
+argument-hint: [화면…] (없으면 이 브랜치에서 바뀐 화면 전부)
 ---
 
-Check these screens in a browser: $ARGUMENTS
+브라우저로 이 화면을 본다: $ARGUMENTS
 
-1. `npm run build && npm run preview`. The built app, not the dev server: the offline part only runs there.
-2. Sizes 390×844 and 360×640. Widest text first: 롯데, 삼성, and the longest stadium name.
-3. Teams: at least one light and one dark team colour, plus no team chosen.
-4. States: empty, filled, no fact available, cancelled game, reload, offline.
-5. Console: no errors. Nothing scrolls sideways. Touch targets at least 44px, text at least 14px.
-6. Compare with the Figma screen. List differences as "state, place, difference"; do not settle them yourself.
+1. `npm run build && npm run preview`. 개발 서버가 아니라 빌드한 앱으로 본다. 오프라인 기능은 여기서만 돈다.
+2. 크기: 390×844, 360×640. 글자가 가장 긴 구장 이름도 넣어 본다.
+3. 팀: 밝은 팀 색 하나, 어두운 팀 색 하나, 팀을 고르지 않은 상태.
+4. 상태: 빈 화면, 채운 화면, 정보가 없는 항목, 취소된 경기, 새로고침, 오프라인.
+5. 콘솔 오류 0건, 가로 스크롤 없음, 누르는 곳 44px 이상, 글자 14px 이상.
+6. Figma 화면과 비교해 다른 점을 「상태, 위치, 다른 점」으로 적는다. 스스로 정하지 않는다.
 
-Report what was looked at and what was not. What only a phone can show goes to `docs/device-checklist.md`.
+본 것과 보지 못한 것을 나눠 한국어로 보고한다. 휴대폰에서만 알 수 있는 것은 `docs/harness/실기기-체크리스트.md`의 번호로 남긴다.

@@ -1,26 +1,27 @@
 ---
-name: Task
-about: One piece of work that fits in one pull request
+name: 작업
+about: PR 하나로 끝나는 일 하나
+title: 'type: …하기'
 ---
 
-## Why
+## 문제
 
-<!-- What is wrong or missing, seen from someone going to an away game. Numbers or steps to reproduce if you have them. -->
+<!-- 원정 팬이나 hj가 겪는 것. 재현 방법이나 숫자가 있으면 함께. -->
 
-## Source
+## 근거
 
-<!-- Where the requirement comes from: PRD section or FR id, Figma screen, a decision in docs/decisions.md. "None" is an answer. -->
+<!-- 요구사항이 나온 곳: 기획서 이름과 번호, Figma 화면, hj 요청과 날짜. 없으면 「없음」. -->
 
-## To do
-
-- [ ]
-
-## Done when
-
-<!-- Each line can be checked by running, measuring or looking. "Works well" cannot. -->
+## 할 일
 
 - [ ]
-- [ ] `npm run check` passes
 
-## Not included
+## 끝났다고 보는 기준
+
+<!-- 실행하거나 재거나 눈으로 봐서 확인할 수 있게. 「잘 된다」는 안 돼요. -->
+
+- [ ]
+- [ ] `npm run check` 통과
+
+## 하지 않는 것
 

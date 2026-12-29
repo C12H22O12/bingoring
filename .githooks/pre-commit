@@ -2,11 +2,11 @@
 # Runs for every commit, by hj or by Claude. Turned on by `npm install` (package.json "prepare").
 branch=$(git symbolic-ref --short -q HEAD)
 if [ "$branch" = main ]; then
-  echo 'pre-commit: no commits on main. Make a branch first (docs/workflow.md).' >&2
+  echo 'pre-commit: main에는 커밋하지 않아요. 브랜치를 먼저 만들어 주세요. (docs/harness/협업.md 2번)' >&2
   exit 1
 fi
 npm run --silent check >/tmp/bingoring-check.$$ 2>&1 && { rm -f /tmp/bingoring-check.$$; exit 0; }
-echo 'pre-commit: npm run check failed.' >&2
+echo 'pre-commit: npm run check가 실패했어요.' >&2
 tail -40 /tmp/bingoring-check.$$ >&2
 rm -f /tmp/bingoring-check.$$
 exit 1
