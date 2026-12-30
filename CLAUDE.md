@@ -7,7 +7,7 @@ KBO 원정 직관 여행을 계획하는 앱. 구장 정보가 본체이고 3×3
 - 작업을 시작하기 전에 `docs/harness/README.md`를 읽는다. 순서, 멈춤 조건, 검수가 있다. 브랜치·이슈·PR은 `docs/harness/협업.md`, 역할은 `docs/harness/역할.md`.
 - **hj 승인을 두 번 받는다: ① 계획 ② 커밋·push·PR.** 병합은 hj가 한다.
 - **이슈, PR, 커밋, 댓글, 문서는 한국어로 쓴다.** 코드, 코드 주석, 테스트 이름, 브랜치 이름은 영어. 화면 문구는 한국어 해요체로 `src/locales/ko.json`에만 둔다.
-- 이슈 하나 = 브랜치 하나 = PR 하나 = 작업 세션 하나. PR은 항상 `main`으로 연다.
+- 이슈 하나 = 브랜치 하나 = PR 하나 = 작업 세션 하나. 작업 PR은 항상 `dev`로 연다. `main`에는 `dev`만 넣는다.
 - push 전에 `npm run check`. `supabase/`를 고쳤으면 `npm run test:db`도.
 - 확인하지 못한 것은 못 했다고 쓴다. `docs/harness/실기기-체크리스트.md`에 있는 것은 휴대폰에서만 확인된다.
 - 결정과 바뀐 것은 `docs/changes/`에 조각 하나로 남긴다. `docs/VERSION.md`는 직접 고치지 않는다.
