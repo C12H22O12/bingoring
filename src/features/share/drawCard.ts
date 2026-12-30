@@ -47,10 +47,12 @@ export function readPalette(team: string): Palette {
 const BODY = '"Pretendard Variable", Pretendard, sans-serif';
 const NUM = '"Barlow Condensed", "Pretendard Variable", sans-serif';
 
-/** Canvas does not wait for web fonts by itself. */
+/** Canvas does not wait for web fonts by itself. Never rejects: a font that fails is drawn with the system one. */
 export const loadCardFonts = (model: CardModel) => {
   const text = [model.title, model.stadium, model.myName, model.opponent, model.longDate, model.city, ...Object.values(RESULT_LABEL), t('card.cancelled'), 'vsBINGORING·'].join('');
-  return Promise.all([500, 700, 800].map((w) => document.fonts.load(`${w} 20px ${BODY}`, text)).concat(document.fonts.load(`500 20px ${NUM}`, '0123456789:.')));
+  const loads = [500, 700, 800].map((w) => document.fonts.load(`${w} 20px ${BODY}`, text)).concat(document.fonts.load(`500 20px ${NUM}`, '0123456789:.'));
+  // One failed subset settles its load early, so wait for the rest too.
+  return Promise.allSettled(loads).then(() => document.fonts.ready);
 };
 
 type Ctx = CanvasRenderingContext2D;
