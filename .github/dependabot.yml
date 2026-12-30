@@ -1,14 +1,17 @@
 # 마이너와 패치는 매주 PR 하나로 묶는다. 메이저는 사람이 이슈로 올린다.
+# target-branch covers version updates only. Security updates always open against main and ignore these options.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    target-branch: dev
     schedule: { interval: weekly, day: monday, timezone: Asia/Seoul }
-    cooldown: { default-days: 3 } # same wait as .npmrc; security updates do not wait
+    cooldown: { default-days: 3 } # same wait as .npmrc
     groups: { npm-minor-patch: { update-types: [minor, patch] } }
     ignore: [{ dependency-name: '*', update-types: ['version-update:semver-major'] }]
   - package-ecosystem: github-actions
     directory: /
+    target-branch: dev
     schedule: { interval: weekly, day: monday, timezone: Asia/Seoul }
     groups: { actions-minor-patch: { update-types: [minor, patch] } }
     ignore: [{ dependency-name: '*', update-types: ['version-update:semver-major'] }]

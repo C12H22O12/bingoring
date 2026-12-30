@@ -25,9 +25,9 @@ hj · 상위 문서: `CLAUDE.md` · 함께 보는 문서: `협업.md`, `역할.m
 9. **문서**: `검증-대응표.md` 상태를 맞추고 버전 기록 조각을 하나 만든다(`협업.md` 5번).
 10. **끝 기준**: 이슈의 「끝났다고 보는 기준」을 하나씩 확인하고 근거를 남긴다(`협업.md` 4번).
 11. **보고**: 6번 형식. 같은 내용으로 PR 본문 초안을 쓴다.
-12. **hj 승인 ②: 커밋·push·PR**. 승인받은 세션이 커밋 → `git merge origin/main` → push → PR → CI 확인까지 한다. 보완 뒤 다시 올릴 때도 ②를 받는다.
+12. **hj 승인 ②: 커밋·push·PR**. 승인받은 세션이 커밋 → `git merge origin/dev` → push → PR → CI 확인까지 한다. 보완 뒤 다시 올릴 때도 ②를 받는다.
 13. **PM 검수**(5번). 「통과」 전에는 끝난 것으로 보지 않는다.
-14. **hj 병합**. 그다음 PM이 `main`에 들어갔는지 보고 이슈를 닫는다.
+14. **hj 병합**. 그다음 PM이 `dev`에 들어갔는지 보고 이슈를 닫는다.
 
 급한 작은 수정도 같은 순서다. 계획은 한두 줄이면 된다.
 
@@ -60,7 +60,7 @@ hj · 상위 문서: `CLAUDE.md` · 함께 보는 문서: `협업.md`, `역할.m
 
 작업 세션의 보고는 참고일 뿐이다. PM이 직접 확인한다.
 
-1. `git diff origin/main...<브랜치>`와 이슈, 근거 댓글을 읽는다.
+1. `git diff origin/dev...<브랜치>`와 이슈, 근거 댓글을 읽는다.
 2. `npm run check`를 직접 돌린다.
 3. 아래를 보고 판정한다.
 
@@ -88,17 +88,17 @@ hj · 상위 문서: `CLAUDE.md` · 함께 보는 문서: `협업.md`, `역할.m
 
 | 지킬 것 | 막는 곳 |
 |---|---|
-| `main`에 커밋하지 않기, 커밋과 병합 커밋 전 검사 통과 | `.githooks/pre-commit`, `.githooks/pre-merge-commit` |
-| `main`에 push하지 않기, 개인 이메일이 든 커밋을 올리지 않기 | `.githooks/pre-push` |
+| `main`과 `dev`에 커밋하지 않기, 커밋과 병합 커밋 전 검사 통과 | `.githooks/pre-commit`, `.githooks/pre-merge-commit` |
+| `main`과 `dev`에 push하지 않기, 개인 이메일이 든 커밋을 올리지 않기 | `.githooks/pre-push` |
 | Claude가 훅 건너뛰기, 강제 push, 병합을 하지 않기 | `.claude/hooks/guard.mjs`, `.claude/settings.json` |
 | 커밋, push, 패키지 추가, 이슈·PR 쓰기는 그 자리에서 hj가 확인하기 | `.claude/settings.json`의 ask. PM이 해도 되는 일도 한 번 묻는다 |
 | 커밋하지 않은 작업이 검사에 실패하면 한 번 돌려보내기 | `.claude/hooks/stop.mjs` |
 | 문구 위치, 색상 값, 컴포넌트의 팀별 분기, 외부 주소, 비밀 키, 대소문자만 다른 파일 이름, 테이블 권한, 병합된 마이그레이션 | `npm run rules` |
 | 대응표에 정해 둔 요구사항이 다 있고, 적힌 테스트가 실제로 있기 | `npm run trace`. PRD가 바뀌면 `scripts/trace.ts`의 목록도 고친다 |
 | 낮은 Node, 확인하지 않은 설치 스크립트, 나온 지 3일이 안 된 버전 고르기 | `.npmrc` (`npm ci`는 이미 잠긴 버전의 나이를 보지 않음) |
-| 위 검사와 타입, lint, 테스트, 빌드를 PR마다 | GitHub Actions `app`, `database` |
+| 위 검사와 타입, lint, 테스트, 빌드를 PR마다, `dev`와 `main`에 병합된 뒤에도 | GitHub Actions `app`, `database` |
 
-`.githooks`는 `npm install` 때 켜진다. 훅은 실수를 막을 뿐이고, 일부러 돌아가는 명령까지 다 막지는 못한다. `main`을 확실히 닫는 것은 GitHub의 브랜치 규칙이다.
+`.githooks`는 `npm install` 때 켜진다. 훅은 실수를 막을 뿐이고, 일부러 돌아가는 명령까지 다 막지는 못한다. `main`과 `dev`를 확실히 닫는 것은 GitHub의 브랜치 규칙이다.
 
 ## 8. 명령과 에이전트
 
