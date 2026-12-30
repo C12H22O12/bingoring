@@ -1,4 +1,4 @@
-import { STADIUM_ART } from '../../components/art/stadiumArt';
+import { STADIUM_ART } from '../../components/art/stadiumLines';
 import type { ShareSettings } from '../../domain/plan';
 import type { Outcome } from '../../domain/results';
 import type { StadiumId } from '../../domain/stadiums';

@@ -1,5 +1,5 @@
 import type { StadiumId } from '../../domain/stadiums';
-import { STADIUM_ART } from './stadiumArt';
+import { STADIUM_ART } from './stadiumLines';
 
 export function StadiumArt({ id, className, dashed }: { id: StadiumId; className: string; dashed?: boolean }) {
   return (
