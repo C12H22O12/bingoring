@@ -47,6 +47,18 @@ for (const path of files) {
   });
 }
 
+// Imports leave the extension out, and macOS ignores case: Foo.tsx and foo.ts are one module there and two on Linux.
+const deleted = new Set(git('ls-files', '-d').split('\n'));
+const withoutExtension = (path: string) => path.replace(/(\.d)?\.[^./]+$/, '');
+const byName = new Map<string, string[]>();
+for (const path of files.filter((f) => !deleted.has(f))) {
+  const name = withoutExtension(path);
+  const same = byName.get(name.toLowerCase()) ?? [];
+  const clash = same.find((other) => withoutExtension(other) !== name);
+  if (clash) breaches.push(`${path} — name differs only in case from ${clash}`);
+  byName.set(name.toLowerCase(), [...same, path]);
+}
+
 // Tables: row level security and an access case for each one.
 const sql = files.filter((f) => /^supabase\/migrations\/.*\.sql$/.test(f)).map(read).join('\n').replace(/--.*/g, '');
 const access = read('supabase/tests/access.test.sql');

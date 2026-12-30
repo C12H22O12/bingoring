@@ -1,0 +1,3 @@
+- 날짜: 2026-12-30
+- 바뀐 것: `StadiumArt.tsx`와 대소문자만 달랐던 `stadiumArt.ts`를 `stadiumLines.ts`로 바꿔 맥에서도 검사와 빌드가 통과한다. 확장자를 뺀 이름이 대소문자만 다른 파일이 있으면 `npm run rules`가 실패한다.
+- hj 결정: 이 PR은 `dev`에서 따서 `dev`로 연다(2026-12-29).

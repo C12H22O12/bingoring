@@ -93,7 +93,7 @@ hj · 상위 문서: `CLAUDE.md` · 함께 보는 문서: `협업.md`, `역할.m
 | Claude가 훅 건너뛰기, 강제 push, 병합을 하지 않기 | `.claude/hooks/guard.mjs`, `.claude/settings.json` |
 | 커밋, push, 패키지 추가, 이슈·PR 쓰기는 그 자리에서 hj가 확인하기 | `.claude/settings.json`의 ask. PM이 해도 되는 일도 한 번 묻는다 |
 | 커밋하지 않은 작업이 검사에 실패하면 한 번 돌려보내기 | `.claude/hooks/stop.mjs` |
-| 문구 위치, 색상 값, 컴포넌트의 팀별 분기, 외부 주소, 비밀 키, 테이블 권한, 병합된 마이그레이션 | `npm run rules` |
+| 문구 위치, 색상 값, 컴포넌트의 팀별 분기, 외부 주소, 비밀 키, 대소문자만 다른 파일 이름, 테이블 권한, 병합된 마이그레이션 | `npm run rules` |
 | 대응표에 정해 둔 요구사항이 다 있고, 적힌 테스트가 실제로 있기 | `npm run trace`. PRD가 바뀌면 `scripts/trace.ts`의 목록도 고친다 |
 | 낮은 Node, 확인하지 않은 설치 스크립트, 나온 지 3일이 안 된 버전 고르기 | `.npmrc` (`npm ci`는 이미 잠긴 버전의 나이를 보지 않음) |
 | 위 검사와 타입, lint, 테스트, 빌드를 PR마다 | GitHub Actions `app`, `database` |
