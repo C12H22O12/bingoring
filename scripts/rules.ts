@@ -69,14 +69,16 @@ for (const [, table] of sql.matchAll(/create table (?:if not exists )?public\.(\
   if (!new RegExp(`public\\.${table}\\b`).test(access)) breaches.push(`supabase/tests/access.test.sql — no case for table ${table}`);
 }
 
-// Migrations already on main are never edited.
-try {
-  const base = git('merge-base', 'origin/main', 'HEAD').trim();
-  const edited = git('diff', '--name-only', '--no-renames', '--diff-filter=MD', base, '--', 'supabase/migrations').trim();
-  for (const path of edited.split('\n').filter(Boolean)) breaches.push(`${path} — already on main; add a new migration instead`);
-} catch {
-  if (process.env.CI) breaches.push('origin/main is missing, so migrations could not be compared');
-  else console.warn('rules: origin/main not found, skipped the migration comparison');
+// Migrations already on dev or main are never edited. dev alone would miss an edit that reached dev, in the PR from dev to main.
+for (const branch of ['dev', 'main']) {
+  try {
+    const base = git('merge-base', `origin/${branch}`, 'HEAD').trim();
+    const edited = git('diff', '--name-only', '--no-renames', '--diff-filter=MD', base, '--', 'supabase/migrations').trim();
+    for (const path of edited.split('\n').filter(Boolean)) breaches.push(`${path} — already on ${branch}; add a new migration instead`);
+  } catch {
+    if (process.env.CI) breaches.push(`origin/${branch} is missing, so migrations could not be compared`);
+    else console.warn(`rules: origin/${branch} not found, skipped that migration comparison`);
+  }
 }
 
 if (breaches.length) {

@@ -1,10 +1,10 @@
 #!/bin/sh
-# Changes reach main through a pull request only, and no personal email reaches this public repository.
+# Changes reach dev and main through a pull request only, and no personal email reaches this public repository.
 while read -r _ local_sha remote_ref _; do
-  if [ "$remote_ref" = refs/heads/main ]; then
-    echo 'pre-push: main에는 push하지 않아요. 브랜치를 올리고 PR을 열어 주세요. (docs/harness/협업.md 2번)' >&2
-    exit 1
-  fi
+  case $remote_ref in refs/heads/main | refs/heads/dev)
+    echo "pre-push: ${remote_ref#refs/heads/}에는 push하지 않아요. 브랜치를 올리고 PR을 열어 주세요. (docs/harness/협업.md 2번)" >&2
+    exit 1 ;;
+  esac
   case $local_sha in *[!0]*) ;; *) continue ;; esac # deleting a branch
   wrong=$(git log "$local_sha" --not --remotes=origin --format='%h %ae%n%h %ce' |
     grep -vE ' (noreply@(github|anthropic)\.com|[^ ]+@users\.noreply\.github\.com)$' | cut -d' ' -f1 | sort -u)
