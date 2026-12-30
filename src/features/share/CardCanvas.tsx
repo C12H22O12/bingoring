@@ -8,6 +8,7 @@ export function CardCanvas({ model, settings, photo, ...rest }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const height = cardHeight(settings.ratio);
   const [ready, setReady] = useState(false);
+  const [redrawn, setRedrawn] = useState(false);
   const words = `${model.title}${model.stadium}${model.myName}${model.opponent}`;
   useEffect(() => {
     let live = true;
@@ -23,10 +24,15 @@ export function CardCanvas({ model, settings, photo, ...rest }: Props) {
     const scale = Math.min(3, devicePixelRatio * 1.2);
     canvas.width = CARD_WIDTH * scale;
     canvas.height = height * scale;
-    const ctx = canvas.getContext('2d')!;
-    ctx.scale(scale, scale);
-    drawCard(ctx, model, settings, photo, readPalette(model.team));
-  }, [model, settings, photo, height, ready]);
+    try {
+      const ctx = canvas.getContext('2d')!;
+      ctx.scale(scale, scale);
+      drawCard(ctx, model, settings, photo, readPalette(model.team));
+    } catch (error) {
+      console.error(error); // an effect that throws would take the whole screen down
+      setRedrawn(true); // one more try, like the file
+    }
+  }, [model, settings, photo, height, ready, redrawn]);
   return <canvas ref={ref} style={{ aspectRatio: `${CARD_WIDTH} / ${height}` }} {...rest} className={`block w-full ${rest.className ?? ''}`} />;
 }
 
