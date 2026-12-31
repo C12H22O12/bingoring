@@ -53,8 +53,8 @@ function Share({ plan }: { plan: Plan }) {
   return (
     <Screen
       title={t('share.title')}
-      className="items-center bg-panel px-5 pt-2 pb-6"
-      header={<TopBar title={t('share.title')} backTo={`/records/${plan.id}`} className="bg-panel" />}
+      className="items-center bg-fill-subtle px-5 pt-2 pb-6"
+      header={<TopBar title={t('share.title')} backTo={`/records/${plan.id}`} className="bg-fill-subtle" />}
       footer={
         <BottomBar>
           <div className="grid grid-cols-2 gap-2">

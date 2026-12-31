@@ -31,6 +31,8 @@
   --color-btn-fg: var(--t-btn-fg);
   --color-fill: var(--t-fill);
   --color-on-fill: var(--t-on-fill);
+  --color-mark: var(--t-mark);
+  --color-on-mark: var(--t-on-mark);
   --color-bar: var(--t-bar);
   --color-check: var(--t-check-bg);
   --color-check-fg: var(--t-check-fg);

@@ -8,18 +8,16 @@ type Props = {
   subtitle?: string;
   backTo?: string;
   right?: ReactNode;
-  band?: boolean; // team-coloured
-  cardTeam?: string; // data-team value: share card colours, and the page continues them
+  band?: boolean | 'card'; // team-coloured; card = the share card's colours
   className?: string;
 };
 
 export const iconButton = 'grid size-11 flex-none place-items-center rounded-full';
 
-export function TopBar({ title, subtitle, backTo, right, band, cardTeam, className = 'bg-bg' }: Props) {
+export function TopBar({ title, subtitle, backTo, right, band, className = 'bg-bg' }: Props) {
   return (
     <header
-      data-team={cardTeam}
-      className={`grid flex-none grid-cols-[minmax(44px,1fr)_auto_minmax(44px,1fr)] items-center gap-1 px-2 pt-[env(safe-area-inset-top)] ${cardTeam ? 'card-band' : band ? 'band' : className}`}
+      className={`grid flex-none grid-cols-[minmax(44px,1fr)_auto_minmax(44px,1fr)] items-center gap-1 px-2 pt-[env(safe-area-inset-top)] ${band === 'card' ? 'card-band' : band ? 'band' : className}`}
     >
       {backTo ? (
         <Link to={backTo} aria-label={t('common.back')} className={iconButton}>

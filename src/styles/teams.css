@@ -262,9 +262,6 @@
   --t-grid: #d2312b;
   --t-stamp: #d2312b;
   --t-stamp-ring: #d2312b;
-  /* white cannot mark a checked cell */
-  --t-fill: #2b2a27;
-  --t-on-fill: #ffffff;
 }
 
 /* Onboarding sample card: ink only */
@@ -273,12 +270,14 @@
   --t-grid: var(--ink);
 }
 
-/* Checked bingo cells and progress on white. The same as other fills unless a team says otherwise. */
+/* Checked bingo cells, marks and progress on white. The same as other fills unless a team says otherwise. */
 :root, [data-team] {
+  --t-mark: var(--t-fill);
+  --t-on-mark: var(--t-on-fill);
   --t-check-bg: var(--t-fill);
   --t-check-fg: var(--t-on-fill);
   --t-check-line: transparent;
-  --t-bar: var(--t-fill);
+  --t-bar: var(--t-mark);
 }
 /* Lotte: navy fills, red for actions and checked cells, so it differs from Doosan. */
 [data-team='lotte'] {
@@ -290,9 +289,10 @@
 [data-team='kt'] {
   --t-check-line: var(--t-point-ui);
 }
+/* No team: fills are white. Marks stay ink: the design has no such mark without a team, and a white switch looks gone. */
 [data-team='none'] {
-  --t-check-bg: var(--t-point);
-  --t-check-fg: var(--t-on-point);
+  --t-mark: var(--ink);
+  --t-on-mark: var(--on-ink);
   --t-check-line: var(--t-point-ui);
 }
 
@@ -327,16 +327,10 @@
   background-attachment: fixed;
 }
 
-/* The top of a record looks like its share card (drawCard.ts), so it carries the record's own data-team. */
+/* The top of a record has the colours of its share card. */
 .card-band {
   background-color: var(--t-card-bg);
   color: var(--t-card-fg);
-}
-.card-band[data-team='lg'] {
-  background-image: repeating-linear-gradient(90deg, transparent 0 14px, var(--pinstripe) 14px 16px);
-}
-.card-band-end:is([data-team='lg'], [data-team='none']) {
-  box-shadow: inset 0 -1px 0 var(--line);
 }
 
 .num {

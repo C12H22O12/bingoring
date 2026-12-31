@@ -41,7 +41,7 @@ export function Calendar({ games, plannedDates, team, onPick }: {
               aria-label={t('date.monthDay', { month: Number(date.slice(5, 7)), day: Number(date.slice(8)) })}
               aria-current={date === now ? 'date' : undefined}
               onClick={() => onPick(date)}
-              className={`num relative grid h-12 place-items-center rounded-8 text-num ${plannedDates.has(date) ? 'bg-fill font-bold text-on-fill' : other.has(date) ? 'bg-fill-subtle font-medium' : 'font-medium'} ${date === now ? 'ring-2 ring-line-strong ring-inset' : ''}`}
+              className={`num relative grid h-12 place-items-center rounded-8 text-num ${plannedDates.has(date) ? 'bg-mark font-bold text-on-mark' : other.has(date) ? 'bg-fill-subtle font-medium' : 'font-medium'} ${date === now ? 'ring-2 ring-line-strong ring-inset' : ''}`}
             >
               {Number(date.slice(8))}
               {other.has(date) && !plannedDates.has(date) && (
@@ -53,7 +53,7 @@ export function Calendar({ games, plannedDates, team, onPick }: {
       </div>
       {(other.size > 0 || plannedDates.size > 0) && (
         <div className="mt-3 flex flex-wrap gap-4 text-caption text-ink-muted">
-          {plannedDates.size > 0 && <span className="flex items-center gap-2"><i className="size-3 rounded-4 bg-fill" />{t('stadium.legendPlan')}</span>}
+          {plannedDates.size > 0 && <span className="flex items-center gap-2"><i className="size-3 rounded-4 bg-mark" />{t('stadium.legendPlan')}</span>}
           {team && mine.size > 0 && <span className="flex items-center gap-2"><i className="h-[5px] w-3.5 rounded-full bg-point-ui" />{t('stadium.legendMine', { team: teamShort(team) })}</span>}
           {other.size > 0 && <span className="flex items-center gap-2"><i className="size-[5px] rounded-full bg-line-strong" />{t('stadium.legendGame')}</span>}
         </div>

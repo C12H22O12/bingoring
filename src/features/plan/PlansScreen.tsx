@@ -44,7 +44,7 @@ function PlanRow({ plan, isNearest, onMenu }: { plan: Plan; isNearest: boolean; 
   return (
     <li className="flex items-center border-b border-line pr-2">
       <Link to={isToday ? `/plans/${plan.id}/check` : `/plans/${plan.id}`} className="flex min-w-0 flex-1 items-center gap-3 py-4 pl-5">
-        <span className={`num grid h-16 min-w-14 flex-none place-items-center rounded-12 px-2 text-title font-bold ${isNearest ? 'bg-fill text-on-fill' : 'bg-fill-subtle'}`}>{ddayLabel(plan.visitDate)}</span>
+        <span className={`num grid h-16 min-w-14 flex-none place-items-center rounded-12 px-2 text-title font-bold ${isNearest ? 'bg-mark text-on-mark' : 'bg-fill-subtle'}`}>{ddayLabel(plan.visitDate)}</span>
         <span className="min-w-0 flex-1">
           <span className="block font-bold">{matchName(plan)}</span>
           <span className="num block text-ink-muted">{monthDay(plan.visitDate)} ({weekday(plan.visitDate)}) {plan.startTime}</span>
@@ -61,7 +61,7 @@ function PlanRow({ plan, isNearest, onMenu }: { plan: Plan; isNearest: boolean; 
 
 export const Progress = ({ total, value, onBand }: { total: number; value: number; onBand?: boolean }) => (
   <span aria-hidden="true" className="flex flex-1 gap-1">
-    {Array.from({ length: total }, (_, i) => <i key={i} className={`h-1.5 flex-1 rounded-4 ${i < value ? (onBand ? 'bg-sub' : 'bg-bar') : onBand ? 'bg-current/25' : 'bg-fill-subtle'}`} />)}
+    {Array.from({ length: total }, (_, i) => <i key={i} className={`h-1.5 flex-1 rounded-4 ${i < value ? (onBand ? 'bg-sub' : 'bg-bar') : onBand ? 'bg-current/28' : 'bg-fill-subtle'}`} />)}
   </span>
 );
 
