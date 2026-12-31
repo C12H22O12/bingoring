@@ -11,7 +11,7 @@ export function MyScreen() {
   const team = useTeam();
   return (
     <Screen title={t('my.title')} header={<TopBar band title={t('my.title')} backTo="/" />}>
-      <Row to="/my/team" label={t('my.team')} value={team ? teamName(team) : t('team.none')} swatch />
+      <Row to="/my/team" label={t('my.team')} value={team ? teamName(team) : t('team.none')} swatch={team !== null} />
       {REPORT_FORM_URL && <Row to="/my/suggest" label={t('my.suggest')} />}
       <Row to="/my/version" label={t('my.version')} value={__APP_VERSION__} />
       <Row to="/my/clear" label={t('my.clear')} />

@@ -135,6 +135,10 @@ export const freeMinutes = (plan: Pick<Plan, 'startTime' | 'arriveTime'>) =>
 /** A plan becomes a record once its day has passed, or when the user closes it on the day. */
 export const isRecord = (plan: Plan, day = today()) => plan.finishedAt !== null || daysUntil(plan.visitDate, day) < 0;
 
+/** null = no plans. */
+export const nearestVisitDate = (plans: Pick<Plan, 'visitDate'>[]) =>
+  plans.reduce<string | null>((nearest, { visitDate }) => (nearest !== null && nearest <= visitDate ? nearest : visitDate), null);
+
 export const isHomeGame = (plan: Pick<Plan, 'team' | 'homeTeam'>) => plan.team === plan.homeTeam;
 /** Without a team the visitor's side is shown first. */
 export const mySide = (plan: Plan) => (isHomeGame(plan) ? 'home' : 'away');

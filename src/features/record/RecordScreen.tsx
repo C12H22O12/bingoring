@@ -27,6 +27,7 @@ export function RecordScreen() {
   const stadium = findStadium(plan.stadiumId)!;
   const score = scores(plan);
   const outcome = outcomeOf(plan);
+  const cardTeam = plan.team ?? 'none'; // as on the share card, not the team picked now
   const { done, filled } = progress(plan);
   const firstPhotos = Object.fromEntries([...photos].reverse().filter((photo) => photo.position !== null).map((photo) => [photo.position, photo.url]));
   const checked = plan.cells.filter((cell) => cell.title && cell.checkedAt).sort((a, b) => a.checkedAt!.localeCompare(b.checkedAt!));
@@ -35,26 +36,26 @@ export function RecordScreen() {
   return (
     <Screen
       title={t('record.title')}
-      header={<TopBar band="open" title={t('record.title')} backTo="/records" />}
+      header={<TopBar cardTeam={cardTeam} title={t('record.title')} backTo="/records" />}
       footer={<BottomBar><Link to={`/records/${plan.id}/image`} className={primaryButton}>{t('record.makeImage')}</Link></BottomBar>}
     >
-      <section className="band relative flex-none overflow-hidden px-5 pt-1 pb-5">
+      <section data-team={cardTeam} className="card-band card-band-end relative flex-none overflow-hidden px-5 pt-1 pb-5">
         <HeaderArt id={plan.stadiumId} />
-        <p className="relative flex justify-between gap-3 font-medium">
+        <p className="relative flex justify-between gap-3 font-medium text-card-fg-small">
           {t(isHomeGame(plan) ? 'record.homeTitle' : 'record.awayTitle', { place: stadium.shortName })}
           <span className="num">{fullDate(plan.visitDate)} ({weekday(plan.visitDate)}) {plan.startTime}</span>
         </p>
         <div className="relative flex min-h-24 items-center">
           {score ? (
-            <p className="num text-[5rem] leading-none font-medium"><span className="text-sub">{score.mine}</span><span className="px-2 opacity-35">:</span><span className="opacity-60">{score.theirs}</span></p>
+            <p className="num text-[5rem] leading-none font-medium"><span className="text-my-score">{score.mine}</span><span className="px-2 opacity-35">:</span><span className="text-opp-score">{score.theirs}</span></p>
           ) : (
             <p className="text-title-lg font-bold">{plan.result === 'cancelled' ? t('record.cancelled') : stadium.name}</p>
           )}
         </div>
         <div className="relative flex items-center justify-between gap-3">
-          <p className="flex items-center gap-2 text-section font-bold">
+          <p className="flex items-center gap-2 text-section font-bold text-card-fg-small">
             {teamShort(plan.team ?? plan.awayTeam)}
-            {score && plan.team && <span className="rounded-full bg-bg text-ink"><ResultCircle outcome={outcome} /></span>}
+            {score && plan.team && <span className="rounded-full bg-bg text-ink"><ResultCircle onCard outcome={outcome} /></span>}
             <span className="font-medium">vs {teamShort(opponent(plan))}</span>
           </p>
           <button type="button" className={`${smallButton} bg-bg`} onClick={() => open('score')}>{t(plan.result ? 'record.editScore' : 'record.addScore')}</button>

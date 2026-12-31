@@ -9,11 +9,12 @@ const STYLE: Record<Outcome, string> = {
   pending: 'border-2 border-dashed border-line-strong text-ink-muted',
 };
 
-export const ResultCircle = ({ outcome, large }: { outcome: Outcome; large?: boolean }) => (
+/** onCard: on the share card colours, where the usual win colour can be the background. */
+export const ResultCircle = ({ outcome, large, onCard }: { outcome: Outcome; large?: boolean; onCard?: boolean }) => (
   <span
     role="img"
     aria-label={t(`outcome.${outcome}.long`)}
-    className={`grid flex-none place-items-center rounded-full leading-none font-bold ${large ? 'size-9 text-caption' : 'size-7 text-[0.875rem]'} ${STYLE[outcome]}`}
+    className={`grid flex-none place-items-center rounded-full leading-none font-bold ${large ? 'size-9 text-caption' : 'size-7 text-[0.875rem]'} ${onCard && outcome === 'win' ? 'bg-result text-result-fg' : STYLE[outcome]}`}
   >
     {t(`outcome.${outcome}`)}
   </span>

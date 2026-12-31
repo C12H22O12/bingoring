@@ -40,7 +40,7 @@ export function BingoBoard({ cells, photos = {}, mode, onPress, onHold }: Props)
         if (!cell.title) return <span key={position} aria-hidden="true" className={`${box} border-2 border-fill-subtle`} />;
         const checked = Boolean(cell.checkedAt);
         const photo = photos[position];
-        const look = photo ? 'text-on-ink font-bold' : checked ? 'bg-fill text-on-fill font-bold' : mode === 'record' ? 'border-2 border-fill-subtle text-ink-muted' : 'bg-fill-subtle';
+        const look = photo ? 'text-on-ink font-bold' : checked ? 'bg-check text-check-fg font-bold ring-2 ring-check-line ring-inset' : mode === 'record' ? 'border-2 border-fill-subtle text-ink-muted' : 'bg-fill-subtle';
         const content = (
           <>
             {photo && (

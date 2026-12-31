@@ -62,6 +62,11 @@ describe('plan', () => {
     expect(p.isRecord(plan, '2027-04-02')).toBe(true);
     expect(p.isRecord({ ...plan, finishedAt: 'x' }, '2027-04-01')).toBe(true);
   });
+  it('finds the nearest visit date in any order', () => {
+    const on = (visitDate: string) => ({ ...p.createPlan(base), visitDate });
+    expect(p.nearestVisitDate([on('2027-04-09'), on('2027-04-01'), on('2027-05-01'), on('2027-04-01')])).toBe('2027-04-01');
+    expect(p.nearestVisitDate([])).toBeNull();
+  });
   it('reads the score from my side', () => {
     const plan = { ...p.createPlan(base), result: { homeScore: 2, awayScore: 5 } };
     expect([p.scores(plan), p.outcomeOf(plan)]).toEqual([{ mine: 5, theirs: 2 }, 'win']);
