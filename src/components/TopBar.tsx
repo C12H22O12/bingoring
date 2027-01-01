@@ -8,7 +8,7 @@ type Props = {
   subtitle?: string;
   backTo?: string;
   right?: ReactNode;
-  band?: boolean | 'open'; // team-coloured; open = continues into the page
+  band?: boolean | 'card'; // team-coloured; card = the share card's colours
   className?: string;
 };
 
@@ -17,7 +17,7 @@ export const iconButton = 'grid size-11 flex-none place-items-center rounded-ful
 export function TopBar({ title, subtitle, backTo, right, band, className = 'bg-bg' }: Props) {
   return (
     <header
-      className={`grid flex-none grid-cols-[minmax(44px,1fr)_auto_minmax(44px,1fr)] items-center gap-1 px-2 pt-[env(safe-area-inset-top)] ${band ? `band ${band === 'open' ? 'band-open' : ''}` : className}`}
+      className={`grid flex-none grid-cols-[minmax(44px,1fr)_auto_minmax(44px,1fr)] items-center gap-1 px-2 pt-[env(safe-area-inset-top)] ${band === 'card' ? 'card-band' : band ? 'band' : className}`}
     >
       {backTo ? (
         <Link to={backTo} aria-label={t('common.back')} className={iconButton}>

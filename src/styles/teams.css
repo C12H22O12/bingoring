@@ -262,9 +262,6 @@
   --t-grid: #d2312b;
   --t-stamp: #d2312b;
   --t-stamp-ring: #d2312b;
-  /* white cannot mark a checked cell */
-  --t-fill: #2b2a27;
-  --t-on-fill: #ffffff;
 }
 
 /* Onboarding sample card: ink only */
@@ -273,9 +270,30 @@
   --t-grid: var(--ink);
 }
 
-/* Lotte: navy header and card, red for actions and checked cells, so it differs from Doosan. */
+/* Checked bingo cells, marks and progress on white. The same as other fills unless a team says otherwise. */
+:root, [data-team] {
+  --t-mark: var(--t-fill);
+  --t-on-mark: var(--t-on-fill);
+  --t-check-bg: var(--t-fill);
+  --t-check-fg: var(--t-on-fill);
+  --t-check-line: transparent;
+  --t-bar: var(--t-mark);
+}
+/* Lotte: navy fills, red for actions and checked cells, so it differs from Doosan. */
 [data-team='lotte'] {
-  --t-fill: var(--lotte-stamp);
+  --t-check-bg: var(--lotte-stamp);
+}
+[data-team='doosan'] {
+  --t-bar: var(--t-point-ui);
+}
+[data-team='kt'] {
+  --t-check-line: var(--t-point-ui);
+}
+/* No team: fills are white. Marks stay ink: the design has no such mark without a team, and a white switch looks gone. */
+[data-team='none'] {
+  --t-mark: var(--ink);
+  --t-on-mark: var(--on-ink);
+  --t-check-line: var(--t-point-ui);
 }
 
 /* Accent on the team-coloured header (progress, big numbers). At least 3:1 on the header. */
@@ -289,25 +307,30 @@
 [data-team='nc'] { --t-sub: #e3c9a2; }
 [data-team='kiwoom'] { --t-sub: #e879b9; }
 
-/* The team-coloured area at the top of a screen. Stack several; they read as one.
-   band-open: the next part is not a sibling, so leave out the closing edge. */
+/* The team-coloured area at the top of a screen. Stack several; they read as one. */
 .band {
   background-color: var(--t-point);
   color: var(--t-on-point);
 }
-[data-team='none'] .band:not(:has(+ .band)):not(.band-open) {
+[data-team='none'] .band:not(:has(+ .band)) {
   box-shadow: inset 0 -1px 0 var(--line);
 }
 [data-team='lg'] .band {
   --t-on-point: #ffffff;
   background-color: #151515;
 }
-[data-team='lg'] .band:not(:has(+ .band)):not(.band-open) {
+[data-team='lg'] .band:not(:has(+ .band)) {
   box-shadow: inset 0 -4px 0 var(--lg-point), inset 0 -7px 0 #ffffff;
 }
 [data-team='lotte'] .band {
   background-image: linear-gradient(135deg, transparent 0 278px, rgb(255 255 255 / 0.12) 278px 300px, transparent 300px 314px, rgb(255 255 255 / 0.12) 314px 336px, transparent 336px);
   background-attachment: fixed;
+}
+
+/* The top of a record has the colours of its share card. */
+.card-band {
+  background-color: var(--t-card-bg);
+  color: var(--t-card-fg);
 }
 
 .num {

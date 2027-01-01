@@ -28,7 +28,7 @@ export function ScoreSheet({ plan, onClose }: { plan: Plan; onClose: () => void 
   );
   return (
     <Sheet title={t('score.title')} onClose={onClose}>
-      <form className="grid gap-4" onSubmit={(event) => { event.preventDefault(); if (result) save(result); }}>
+      <form data-team={plan.team ?? 'none'} className="grid gap-4" onSubmit={(event) => { event.preventDefault(); if (result) save(result); }}>
         <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-3">
           <Field label={t('score.of', { team: teamShort(plan.awayTeam) })}>{input(away, setAway)}</Field>
           <span className="num pb-4 text-title-lg text-ink-muted">:</span>

@@ -9,7 +9,7 @@ import { toast } from '../../components/Toast';
 import { iconButton, TabHeader } from '../../components/TopBar';
 import { useSheet } from '../../components/useSheet';
 import { daysUntil, ddayLabel, monthDay, weekday } from '../../domain/dates';
-import { isRecord, progress, type Plan } from '../../domain/plan';
+import { isRecord, nearestVisitDate, progress, type Plan } from '../../domain/plan';
 import { t } from '../../locales';
 import { deletePlan, usePlans } from '../../platform/store';
 import { matchName } from './PlanBand';
@@ -17,6 +17,7 @@ import { matchName } from './PlanBand';
 export function PlansScreen() {
   const { sheet, open, close } = useSheet();
   const plans = usePlans().filter((plan) => !isRecord(plan)).sort((a, b) => a.visitDate.localeCompare(b.visitDate));
+  const nearest = nearestVisitDate(plans);
   const chosen = plans.find((plan) => plan.id === sheet);
   return (
     <Screen title={t('tab.plans')} header={<TabHeader title={t('tab.plans')} />} footer={<TabBar />}>
@@ -28,7 +29,7 @@ export function PlansScreen() {
             <h2 className="text-title font-bold">{t('plans.upcoming')}</h2>
             <span className="text-caption text-ink-muted">{t('plans.count', { n: plans.length })}</span>
           </div>
-          <ul>{plans.map((plan) => <PlanRow key={plan.id} plan={plan} onMenu={() => open(plan.id)} />)}</ul>
+          <ul>{plans.map((plan) => <PlanRow key={plan.id} plan={plan} isNearest={plan.visitDate === nearest} onMenu={() => open(plan.id)} />)}</ul>
           <div className="p-5"><Link to="/" className={`${secondaryButton} w-full`}><Icon name="plus" />{t('plans.new')}</Link></div>
         </>
       )}
@@ -37,13 +38,13 @@ export function PlansScreen() {
   );
 }
 
-function PlanRow({ plan, onMenu }: { plan: Plan; onMenu: () => void }) {
+function PlanRow({ plan, isNearest, onMenu }: { plan: Plan; isNearest: boolean; onMenu: () => void }) {
   const { filled, done } = progress(plan);
   const isToday = daysUntil(plan.visitDate) === 0;
   return (
     <li className="flex items-center border-b border-line pr-2">
       <Link to={isToday ? `/plans/${plan.id}/check` : `/plans/${plan.id}`} className="flex min-w-0 flex-1 items-center gap-3 py-4 pl-5">
-        <span className={`num grid h-16 min-w-14 flex-none place-items-center rounded-12 px-2 text-title font-bold ${isToday ? 'bg-fill text-on-fill' : 'bg-fill-subtle'}`}>{ddayLabel(plan.visitDate)}</span>
+        <span className={`num grid h-16 min-w-14 flex-none place-items-center rounded-12 px-2 text-title font-bold ${isNearest ? 'bg-mark text-on-mark' : 'bg-fill-subtle'}`}>{ddayLabel(plan.visitDate)}</span>
         <span className="min-w-0 flex-1">
           <span className="block font-bold">{matchName(plan)}</span>
           <span className="num block text-ink-muted">{monthDay(plan.visitDate)} ({weekday(plan.visitDate)}) {plan.startTime}</span>
@@ -60,7 +61,7 @@ function PlanRow({ plan, onMenu }: { plan: Plan; onMenu: () => void }) {
 
 export const Progress = ({ total, value, onBand }: { total: number; value: number; onBand?: boolean }) => (
   <span aria-hidden="true" className="flex flex-1 gap-1">
-    {Array.from({ length: total }, (_, i) => <i key={i} className={`h-1.5 flex-1 rounded-4 ${i < value ? (onBand ? 'bg-sub' : 'bg-fill') : onBand ? 'bg-current/25' : 'bg-line'}`} />)}
+    {Array.from({ length: total }, (_, i) => <i key={i} className={`h-1.5 flex-1 rounded-4 ${i < value ? (onBand ? 'bg-sub' : 'bg-bar') : onBand ? 'bg-current/28' : 'bg-fill-subtle'}`} />)}
   </span>
 );
 

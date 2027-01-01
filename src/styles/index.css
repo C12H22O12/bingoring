@@ -31,6 +31,17 @@
   --color-btn-fg: var(--t-btn-fg);
   --color-fill: var(--t-fill);
   --color-on-fill: var(--t-on-fill);
+  --color-mark: var(--t-mark);
+  --color-on-mark: var(--t-on-mark);
+  --color-bar: var(--t-bar);
+  --color-check: var(--t-check-bg);
+  --color-check-fg: var(--t-check-fg);
+  --color-check-line: var(--t-check-line);
+  --color-card-fg-small: var(--t-card-fg-small);
+  --color-my-score: var(--t-my-score);
+  --color-opp-score: var(--t-opp-score);
+  --color-result: var(--t-result-bg);
+  --color-result-fg: var(--t-result-fg);
   --color-sub: var(--t-sub);
   --color-grid: var(--t-grid);
   --color-stamp: var(--t-stamp);
